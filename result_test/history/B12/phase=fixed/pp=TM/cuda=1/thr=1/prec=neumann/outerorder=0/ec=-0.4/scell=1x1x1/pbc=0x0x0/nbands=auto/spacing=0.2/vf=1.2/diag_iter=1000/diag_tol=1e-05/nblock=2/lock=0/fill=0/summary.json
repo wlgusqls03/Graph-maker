@@ -1,0 +1,26 @@
+{
+  "path": "result.test.scf1e-4/history/B12/phase=fixed/pp=TM/cuda=1/thr=1/prec=neumann/outerorder=0/ec=-0.4/scell=1x1x1/pbc=0x0x0/nbands=auto/spacing=0.2/vf=1.2/diag_iter=1000/diag_tol=1e-05/nblock=2/lock=0/fill=0",
+  "vary_tokens": [
+    "outerorder",
+    "prec"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "davidson_seconds": 62.1883
+    },
+    {
+      "run": 2,
+      "davidson_seconds": 62.2615
+    },
+    {
+      "run": 3,
+      "davidson_seconds": 62.3966
+    }
+  ],
+  "labels": {
+    "fast": 1,
+    "median": 2,
+    "slow": 3
+  }
+}

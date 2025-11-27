@@ -1,0 +1,31 @@
+{
+  "targets": [
+    "data/systems/B12.sdf",
+    "data/systems/Maltododecaose.sdf",
+    "data/systems/water_cluster_128.xyz",
+    "data/systems/C60_4.xyz",
+    "data/systems/water_cluster_108.xyz"
+  ],
+  "vary_args": [
+    "outerorder",
+    "prec"
+  ],
+  "fixed_args": {
+    "phase_mode": "scf-then-fixed",
+    "pp_type": "TM",
+    "use_cuda": true,
+    "virtual_factor_default": 1.2,
+    "diag_iter_scf": 11,
+    "diag_iter_fixed": 1000,
+    "diag_tol_effective": {
+      "global": null,
+      "scf": null,
+      "fixed": 1e-05
+    },
+    "nblock": 2,
+    "locking": false,
+    "fill_block": false,
+    "verbosity": 1
+  },
+  "runs_per_combo": 3
+}

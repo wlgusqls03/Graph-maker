@@ -1,0 +1,1231 @@
+torch.backends.cuda.matmul.allow_tf32 : False
+datetime: 2025-11-24 11:44:22.681764
+GOSPEL git commit: gospel: 77621e1fdeff01df1d6adeadd557c056aad278b1
+neumann_precond git commit: neumann_precond: package not found
+args= Namespace(filepath='data/systems/MgO.cif', precond='neumann', inner=None, innerorder='0', outerorder='8', pcg_iter='5', error_cutoff='-0.4', spacing=0.2, nbands=None, supercell=[4, 4, 4], pbc=[1, 1, 1], phase='fixed', density_filename='result.test.scf1e-4/density/MgO/phase=scf/pp=TM/scell=4x4x4/nbands=auto/vf=1.2/spacing=0.2/density.pt', temperature=0.0, scf_print_energies=False, scf_energy_tol=inf, scf_density_tol=0.0001, scf_mixing='potential', virtual_factor=1.2, upf_files=None, pp_type='TM', threads=1, use_cuda=True, warmup=1, diag_iter=1000, diag_tol=1e-05, nblock=2, locking=False, fill_block=False, verbosity=1, seed=2, retHistory='result.test.scf1e-4/history/MgO/phase=fixed/pp=TM/cuda=1/thr=1/prec=neumann/outerorder=8/ec=-0.4/scell=4x4x4/pbc=1x1x1/nbands=auto/spacing=0.2/vf=1.2/diag_iter=1000/diag_tol=1e-05/nblock=2/lock=0/fill=0/run-2/history.pt', merge_iter=5)
+
+======================= [ ParallelHelper ] =========================
+* rank/local_rank : 0/0
+* global_size     : 1
+* backend         : nccl
+* device          : cuda:0
+====================================================================
+
+Number of GPUs detected: 1
+GPU 0: NVIDIA GH200 480GB
+/home/jeheon/programs/gospel/gospel/util.py:557: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  A_torch = torch.sparse_csr_tensor(
+Warm-up finished
+[Timer] All records have been reset.
+Atoms(symbols='Mg256O256', pbc=True, cell=[16.848, 16.848, 16.848], spacegroup_kinds=...)
+Debug: upf_files=['./data/pseudopotentials/TM/data_gga/PSEUDOPOTENTIALS_NC/O.pbe-n-nc.UPF', './data/pseudopotentials/TM/data_gga/PSEUDOPOTENTIALS_NC/Mg.pbe-n-nc.UPF']
+Number of bands: 1228
+
+======================= [ ParallelHelper ] =========================
+* rank/local_rank : 0/0
+* global_size     : 1
+* backend         : nccl
+* device          : cuda:0
+====================================================================
+
+
+============================= [ Grid ] =============================
+* cell     (Bohr) : 
+[[31.838  0.     0.   ]
+ [ 0.    31.838  0.   ]
+ [ 0.     0.    31.838]]
+* cell     (ang ) : 
+[[16.848  0.     0.   ]
+ [ 0.    16.848  0.   ]
+ [ 0.     0.    16.848]]
+* spacings (Bohr) : [0.375 0.375 0.375]
+* spacings (ang ) : [0.198 0.198 0.198]
+* gpts            : [85 85 85]
+* ngpts           : 614125
+* pbc             : [ True  True  True]
+* FD_order        : 3
+* center_point    : [15.91905288 15.91905288 15.91905288] (Bohr)
+====================================================================
+
+
+============================ [ Kpoint ] =============================
+* kpts mesh : (1, 1, 1, 'gamma')
+* group_sym : False
+* inv_sym   : True
+* nkpts     : 1
+* nibzkpts  : 1
+Print all k-points and mapping to irreducible k-points
+  1 ->  1 : [0. 0. 0.]
+
+=====================================================================
+
+Debug: _comp_charges_on_grid() with is_parallel=True, is_batch_i_xyz=True
+[Time: Compensation._comp_charges_on_grid]: 0.290470 s
+[Time: Compensation._calc_energy_correction_batch]: 0.003619 s
+[Time: Compensation.__init__]: 0.296188 s
+
+=========================== [ Compensation ] ==========================
+ symbol | r_gauss | r_short (Bohr) | r_comp (Bohr)
+      O |     1.0 |           3.54 |         3.727
+     Mg |     1.0 |           3.39 |         3.577
+=======================================================================
+
+[Time: Filtering.filtering]: 0.003374 s
+[Time: Filtering.filtering]: 0.005287 s
+
+=======================================================================
+* Pseudopotential filtering is applied.
+ symbol | r_short (Bohr) | r_betas (Bohr)
+      O | 3.54  -> 6.15  | [1.27] -> [2.52]
+     Mg | 3.39  -> 5.79  | [3.25, 3.25] -> [5.7, 5.51]
+=======================================================================
+
+[Time: Pseudopotential.calc_local_pot]: 0.932489 s
+[Time: Pseudopotential.__init__]: 1.237840 s
+Debug: * Part time of calc_KB_proj2: (1) 7.486343383789062e-05 sec, (2) 1.690324306488037 sec, (3) 6.198883056640625e-06 sec
+[Time: KB_form.calc_KB_proj2]: 1.690483 s
+[Time: KB_form.__init__]: 1.695428 s
+
+========================== [ KB_projector ] ==========================
+* number of atoms : 512
+* use_dense_proj  : True
+ symbol | natoms | nproj each
+     Mg |    256 |          4
+      O |    256 |          3
+======================================================================
+
+[Time: create_Pseudopotential]: 2.948064 s
+
+========================= [ Pseudopotential ] =========================
+* type           : NCPP
+* upf            : 
+	./data/pseudopotentials/TM/data_gga/PSEUDOPOTENTIALS_NC/O.pbe-n-nc.UPF
+	./data/pseudopotentials/TM/data_gga/PSEUDOPOTENTIALS_NC/Mg.pbe-n-nc.UPF
+* NLCC           : True
+* use_comp       : True
+* filtering      : True
+* use_dense_proj : True
+=======================================================================
+
+n_cutoff(axis=0) is set to 100.
+n_cutoff(axis=1) is set to 100.
+n_cutoff(axis=2) is set to 100.
+Elapsed time[create_poisson]: 0.2390882968902588 sec
+
+=========================== [ ISF_solver ] ==========================
+* type          : ISF
+* k_vec         : [0, 0, 0]
+* device        : cuda:0
+* use_MP        : False
+* fp            : DP
+* pbc           : [ True  True  True]
+
+[Print sampled t values]
+* t_val  : tensor([5.1383e-02, 5.7191e-02, 6.7257e-02, 8.0951e-02, 9.7413e-02, 1.1561e-01,
+        1.3439e-01, 1.5259e-01, 1.6905e-01, 1.8274e-01, 1.9281e-01, 1.9862e-01,
+        2.0184e-01, 2.0959e-01, 2.2301e-01, 2.4127e-01, 2.6322e-01, 2.8748e-01,
+        3.1252e-01, 3.3678e-01, 3.5873e-01, 3.7699e-01, 3.9041e-01, 3.9816e-01,
+        4.1475e-01, 4.7671e-01, 5.8408e-01, 7.3015e-01, 9.0573e-01, 1.0998e+00,
+        1.3002e+00, 1.4943e+00, 1.6699e+00, 1.8159e+00, 1.9233e+00, 1.9852e+00,
+        2.1044e+00, 2.6061e+00, 3.7749e+00, 6.2492e+00, 1.1455e+01, 2.2379e+01,
+        4.4684e+01, 8.7301e+01, 1.6002e+02, 2.6491e+02, 3.8372e+02, 4.7518e+02],
+       dtype=torch.float64)
+* wts    : tensor([3.9924e-03, 9.0501e-03, 1.3547e-02, 1.7194e-02, 1.9760e-02, 2.1085e-02,
+        2.1085e-02, 1.9760e-02, 1.7194e-02, 1.3547e-02, 9.0501e-03, 3.9924e-03,
+        5.3232e-03, 1.2067e-02, 1.8063e-02, 2.2925e-02, 2.6347e-02, 2.8113e-02,
+        2.8113e-02, 2.6347e-02, 2.2925e-02, 1.8063e-02, 1.2067e-02, 5.3232e-03,
+        4.2585e-02, 9.6534e-02, 1.4450e-01, 1.8340e-01, 2.1077e-01, 2.2491e-01,
+        2.2491e-01, 2.1077e-01, 1.8340e-01, 1.4450e-01, 9.6534e-02, 4.2585e-02,
+        3.0927e-01, 8.6817e-01, 1.8824e+00, 3.9551e+00, 8.3317e+00, 1.7369e+01,
+        3.4681e+01, 6.3500e+01, 1.0128e+02, 1.3210e+02, 1.2783e+02, 6.9832e+01],
+       device='cuda:0', dtype=torch.float64)
+* t_delta: 500.0
+=====================================================================
+
+
+========================== [ XC_Functional ] ==========================
+* functional : ['gga_x_pbe' 'gga_c_pbe']
+* weight     : [1. 1.]
+
+Functional ID: 101
+Functional Name: gga_x_pbe
+Attributes:
+    Name: Perdew, Burke & Ernzerhof
+    Kind: 0
+  Family: 2
+Citations:
+   J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 77, 3865 (1996)
+   J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 78, 1396 (1997)
+Functional ID: 130
+Functional Name: gga_c_pbe
+Attributes:
+    Name: Perdew, Burke & Ernzerhof
+    Kind: 1
+  Family: 2
+Citations:
+   J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 77, 3865 (1996)
+   J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 78, 1396 (1997)
+=======================================================================
+
+
+========================== [ Occupation ] ==========================
+* smearing    : Fermi-Dirac
+* temperature : 0.0
+* nelec       : 2048.0
+* nspins      : 1
+* nbands      : 1228
+* nkpts       : 1
+====================================================================
+
+
+========================= [ Preconditioner ] ========================
+* type  : None
+=====================================================================
+
+
+================ [ Eigensolver(ParallelDavidson) ] =================
+* maxiter            : 1000
+* nblock             : 2
+* locking            : False
+* verbosity          : 1
+* fill_block         : False
+* use_MP             : False
+* MP_dtype           : SP
+* MP_scheme          : 1
+====================================================================
+
+[Time: Pseudopotential.calc_NLCC_core_density]: 0.368162 s
+
+============================ [ Density ] ===========================
+* nelec         : 2048.0
+* nspins        : 1
+* magmom        : 0.0
+* fix_magmom    : True
+* density guess : rhoatom
+* orbital guess : None
+* occ guess     : None
+=====================================================================
+
+=========================[ Input Parameters ]=========================
+{'centered': False,
+ 'convergence': {'bands': 'occupied',
+                 'density_tol': 0.0001,
+                 'diag_tol': 1e-05,
+                 'energy_tol': inf,
+                 'orbital_energy_tol': inf,
+                 'scf_maxiter': 100},
+ 'eigensolver': {'fill_block': False,
+                 'locking': False,
+                 'maxiter': 1000,
+                 'type': 'parallel_davidson',
+                 'verbosity': 1},
+ 'force': {'deriv_comp': True, 'deriv_density': False},
+ 'grid': {'FD_order': 3, 'gpts': None, 'spacing': 0.2},
+ 'group_sym': False,
+ 'hamiltonian': {'multi_dtype': None, 'use_dense_kinetic': False},
+ 'init_guess': {'density': 'rhoatom', 'occ': None, 'orbital': None},
+ 'inv_sym': True,
+ 'iter_type': 'scf',
+ 'kpts': (1, 1, 1, 'gamma'),
+ 'kpts_and_weights': None,
+ 'lbfgs': {'alpha': 1.0, 'beta': 0.5, 'm': 5, 'sigma': 1e-06},
+ 'mixing': {'history': 3,
+            'parameter': 0.2,
+            'pulay_beta': 0.3,
+            'scheme': 'pulay',
+            'what': 'potential'},
+ 'nbands': 1228,
+ 'nelec': None,
+ 'occupation': {'MP_order': 2,
+                'fix_magmom': True,
+                'magmom': 0.0,
+                'smearing': 'Fermi-Dirac',
+                'temperature': 0.0},
+ 'output_file': None,
+ 'poisson': None,
+ 'pp': {'NLCC': True,
+        'filtering': True,
+        'num_near_cell': 1,
+        'upf': ['./data/pseudopotentials/TM/data_gga/PSEUDOPOTENTIALS_NC/O.pbe-n-nc.UPF',
+                './data/pseudopotentials/TM/data_gga/PSEUDOPOTENTIALS_NC/Mg.pbe-n-nc.UPF'],
+        'use_comp': True,
+        'use_dense_proj': True},
+ 'precond_type': None,
+ 'print_energies': False,
+ 'random_seed': 42,
+ 'spin': 'unpolarized',
+ 'use_cuda': True,
+ 'use_dense_kinetic': False,
+ 'verbose': 0,
+ 'xc': {'type': 'gga_x_pbe + gga_c_pbe', 'weight': None}}
+
+* pbc                      : [ True  True  True]
+
+* Positions of atoms (ang) :
+Mg : [0. 0. 0.]
+Mg : [0.    2.106 2.106]
+Mg : [2.106 0.    2.106]
+Mg : [2.106 2.106 0.   ]
+O : [2.106 2.106 2.106]
+O : [2.106 0.    0.   ]
+O : [0.    2.106 0.   ]
+O : [0.    0.    2.106]
+Mg : [0.    0.    4.212]
+Mg : [0.    2.106 6.318]
+Mg : [2.106 0.    6.318]
+Mg : [2.106 2.106 4.212]
+O : [2.106 2.106 6.318]
+O : [2.106 0.    4.212]
+O : [0.    2.106 4.212]
+O : [0.    0.    6.318]
+Mg : [0.    0.    8.424]
+Mg : [ 0.     2.106 10.53 ]
+Mg : [ 2.106  0.    10.53 ]
+Mg : [2.106 2.106 8.424]
+O : [ 2.106  2.106 10.53 ]
+O : [2.106 0.    8.424]
+O : [0.    2.106 8.424]
+O : [ 0.    0.   10.53]
+Mg : [ 0.     0.    12.636]
+Mg : [ 0.     2.106 14.742]
+Mg : [ 2.106  0.    14.742]
+Mg : [ 2.106  2.106 12.636]
+O : [ 2.106  2.106 14.742]
+O : [ 2.106  0.    12.636]
+O : [ 0.     2.106 12.636]
+O : [ 0.     0.    14.742]
+Mg : [0.    4.212 0.   ]
+Mg : [0.    6.318 2.106]
+Mg : [2.106 4.212 2.106]
+Mg : [2.106 6.318 0.   ]
+O : [2.106 6.318 2.106]
+O : [2.106 4.212 0.   ]
+O : [0.    6.318 0.   ]
+O : [0.    4.212 2.106]
+Mg : [0.    4.212 4.212]
+Mg : [0.    6.318 6.318]
+Mg : [2.106 4.212 6.318]
+Mg : [2.106 6.318 4.212]
+O : [2.106 6.318 6.318]
+O : [2.106 4.212 4.212]
+O : [0.    6.318 4.212]
+O : [0.    4.212 6.318]
+Mg : [0.    4.212 8.424]
+Mg : [ 0.     6.318 10.53 ]
+Mg : [ 2.106  4.212 10.53 ]
+Mg : [2.106 6.318 8.424]
+O : [ 2.106  6.318 10.53 ]
+O : [2.106 4.212 8.424]
+O : [0.    6.318 8.424]
+O : [ 0.     4.212 10.53 ]
+Mg : [ 0.     4.212 12.636]
+Mg : [ 0.     6.318 14.742]
+Mg : [ 2.106  4.212 14.742]
+Mg : [ 2.106  6.318 12.636]
+O : [ 2.106  6.318 14.742]
+O : [ 2.106  4.212 12.636]
+O : [ 0.     6.318 12.636]
+O : [ 0.     4.212 14.742]
+Mg : [0.    8.424 0.   ]
+Mg : [ 0.    10.53   2.106]
+Mg : [2.106 8.424 2.106]
+Mg : [ 2.106 10.53   0.   ]
+O : [ 2.106 10.53   2.106]
+O : [2.106 8.424 0.   ]
+O : [ 0.   10.53  0.  ]
+O : [0.    8.424 2.106]
+Mg : [0.    8.424 4.212]
+Mg : [ 0.    10.53   6.318]
+Mg : [2.106 8.424 6.318]
+Mg : [ 2.106 10.53   4.212]
+O : [ 2.106 10.53   6.318]
+O : [2.106 8.424 4.212]
+O : [ 0.    10.53   4.212]
+O : [0.    8.424 6.318]
+Mg : [0.    8.424 8.424]
+Mg : [ 0.   10.53 10.53]
+Mg : [ 2.106  8.424 10.53 ]
+Mg : [ 2.106 10.53   8.424]
+O : [ 2.106 10.53  10.53 ]
+O : [2.106 8.424 8.424]
+O : [ 0.    10.53   8.424]
+O : [ 0.     8.424 10.53 ]
+Mg : [ 0.     8.424 12.636]
+Mg : [ 0.    10.53  14.742]
+Mg : [ 2.106  8.424 14.742]
+Mg : [ 2.106 10.53  12.636]
+O : [ 2.106 10.53  14.742]
+O : [ 2.106  8.424 12.636]
+O : [ 0.    10.53  12.636]
+O : [ 0.     8.424 14.742]
+Mg : [ 0.    12.636  0.   ]
+Mg : [ 0.    14.742  2.106]
+Mg : [ 2.106 12.636  2.106]
+Mg : [ 2.106 14.742  0.   ]
+O : [ 2.106 14.742  2.106]
+O : [ 2.106 12.636  0.   ]
+O : [ 0.    14.742  0.   ]
+O : [ 0.    12.636  2.106]
+Mg : [ 0.    12.636  4.212]
+Mg : [ 0.    14.742  6.318]
+Mg : [ 2.106 12.636  6.318]
+Mg : [ 2.106 14.742  4.212]
+O : [ 2.106 14.742  6.318]
+O : [ 2.106 12.636  4.212]
+O : [ 0.    14.742  4.212]
+O : [ 0.    12.636  6.318]
+Mg : [ 0.    12.636  8.424]
+Mg : [ 0.    14.742 10.53 ]
+Mg : [ 2.106 12.636 10.53 ]
+Mg : [ 2.106 14.742  8.424]
+O : [ 2.106 14.742 10.53 ]
+O : [ 2.106 12.636  8.424]
+O : [ 0.    14.742  8.424]
+O : [ 0.    12.636 10.53 ]
+Mg : [ 0.    12.636 12.636]
+Mg : [ 0.    14.742 14.742]
+Mg : [ 2.106 12.636 14.742]
+Mg : [ 2.106 14.742 12.636]
+O : [ 2.106 14.742 14.742]
+O : [ 2.106 12.636 12.636]
+O : [ 0.    14.742 12.636]
+O : [ 0.    12.636 14.742]
+Mg : [4.212 0.    0.   ]
+Mg : [4.212 2.106 2.106]
+Mg : [6.318 0.    2.106]
+Mg : [6.318 2.106 0.   ]
+O : [6.318 2.106 2.106]
+O : [6.318 0.    0.   ]
+O : [4.212 2.106 0.   ]
+O : [4.212 0.    2.106]
+Mg : [4.212 0.    4.212]
+Mg : [4.212 2.106 6.318]
+Mg : [6.318 0.    6.318]
+Mg : [6.318 2.106 4.212]
+O : [6.318 2.106 6.318]
+O : [6.318 0.    4.212]
+O : [4.212 2.106 4.212]
+O : [4.212 0.    6.318]
+Mg : [4.212 0.    8.424]
+Mg : [ 4.212  2.106 10.53 ]
+Mg : [ 6.318  0.    10.53 ]
+Mg : [6.318 2.106 8.424]
+O : [ 6.318  2.106 10.53 ]
+O : [6.318 0.    8.424]
+O : [4.212 2.106 8.424]
+O : [ 4.212  0.    10.53 ]
+Mg : [ 4.212  0.    12.636]
+Mg : [ 4.212  2.106 14.742]
+Mg : [ 6.318  0.    14.742]
+Mg : [ 6.318  2.106 12.636]
+O : [ 6.318  2.106 14.742]
+O : [ 6.318  0.    12.636]
+O : [ 4.212  2.106 12.636]
+O : [ 4.212  0.    14.742]
+Mg : [4.212 4.212 0.   ]
+Mg : [4.212 6.318 2.106]
+Mg : [6.318 4.212 2.106]
+Mg : [6.318 6.318 0.   ]
+O : [6.318 6.318 2.106]
+O : [6.318 4.212 0.   ]
+O : [4.212 6.318 0.   ]
+O : [4.212 4.212 2.106]
+Mg : [4.212 4.212 4.212]
+Mg : [4.212 6.318 6.318]
+Mg : [6.318 4.212 6.318]
+Mg : [6.318 6.318 4.212]
+O : [6.318 6.318 6.318]
+O : [6.318 4.212 4.212]
+O : [4.212 6.318 4.212]
+O : [4.212 4.212 6.318]
+Mg : [4.212 4.212 8.424]
+Mg : [ 4.212  6.318 10.53 ]
+Mg : [ 6.318  4.212 10.53 ]
+Mg : [6.318 6.318 8.424]
+O : [ 6.318  6.318 10.53 ]
+O : [6.318 4.212 8.424]
+O : [4.212 6.318 8.424]
+O : [ 4.212  4.212 10.53 ]
+Mg : [ 4.212  4.212 12.636]
+Mg : [ 4.212  6.318 14.742]
+Mg : [ 6.318  4.212 14.742]
+Mg : [ 6.318  6.318 12.636]
+O : [ 6.318  6.318 14.742]
+O : [ 6.318  4.212 12.636]
+O : [ 4.212  6.318 12.636]
+O : [ 4.212  4.212 14.742]
+Mg : [4.212 8.424 0.   ]
+Mg : [ 4.212 10.53   2.106]
+Mg : [6.318 8.424 2.106]
+Mg : [ 6.318 10.53   0.   ]
+O : [ 6.318 10.53   2.106]
+O : [6.318 8.424 0.   ]
+O : [ 4.212 10.53   0.   ]
+O : [4.212 8.424 2.106]
+Mg : [4.212 8.424 4.212]
+Mg : [ 4.212 10.53   6.318]
+Mg : [6.318 8.424 6.318]
+Mg : [ 6.318 10.53   4.212]
+O : [ 6.318 10.53   6.318]
+O : [6.318 8.424 4.212]
+O : [ 4.212 10.53   4.212]
+O : [4.212 8.424 6.318]
+Mg : [4.212 8.424 8.424]
+Mg : [ 4.212 10.53  10.53 ]
+Mg : [ 6.318  8.424 10.53 ]
+Mg : [ 6.318 10.53   8.424]
+O : [ 6.318 10.53  10.53 ]
+O : [6.318 8.424 8.424]
+O : [ 4.212 10.53   8.424]
+O : [ 4.212  8.424 10.53 ]
+Mg : [ 4.212  8.424 12.636]
+Mg : [ 4.212 10.53  14.742]
+Mg : [ 6.318  8.424 14.742]
+Mg : [ 6.318 10.53  12.636]
+O : [ 6.318 10.53  14.742]
+O : [ 6.318  8.424 12.636]
+O : [ 4.212 10.53  12.636]
+O : [ 4.212  8.424 14.742]
+Mg : [ 4.212 12.636  0.   ]
+Mg : [ 4.212 14.742  2.106]
+Mg : [ 6.318 12.636  2.106]
+Mg : [ 6.318 14.742  0.   ]
+O : [ 6.318 14.742  2.106]
+O : [ 6.318 12.636  0.   ]
+O : [ 4.212 14.742  0.   ]
+O : [ 4.212 12.636  2.106]
+Mg : [ 4.212 12.636  4.212]
+Mg : [ 4.212 14.742  6.318]
+Mg : [ 6.318 12.636  6.318]
+Mg : [ 6.318 14.742  4.212]
+O : [ 6.318 14.742  6.318]
+O : [ 6.318 12.636  4.212]
+O : [ 4.212 14.742  4.212]
+O : [ 4.212 12.636  6.318]
+Mg : [ 4.212 12.636  8.424]
+Mg : [ 4.212 14.742 10.53 ]
+Mg : [ 6.318 12.636 10.53 ]
+Mg : [ 6.318 14.742  8.424]
+O : [ 6.318 14.742 10.53 ]
+O : [ 6.318 12.636  8.424]
+O : [ 4.212 14.742  8.424]
+O : [ 4.212 12.636 10.53 ]
+Mg : [ 4.212 12.636 12.636]
+Mg : [ 4.212 14.742 14.742]
+Mg : [ 6.318 12.636 14.742]
+Mg : [ 6.318 14.742 12.636]
+O : [ 6.318 14.742 14.742]
+O : [ 6.318 12.636 12.636]
+O : [ 4.212 14.742 12.636]
+O : [ 4.212 12.636 14.742]
+Mg : [8.424 0.    0.   ]
+Mg : [8.424 2.106 2.106]
+Mg : [10.53   0.     2.106]
+Mg : [10.53   2.106  0.   ]
+O : [10.53   2.106  2.106]
+O : [10.53  0.    0.  ]
+O : [8.424 2.106 0.   ]
+O : [8.424 0.    2.106]
+Mg : [8.424 0.    4.212]
+Mg : [8.424 2.106 6.318]
+Mg : [10.53   0.     6.318]
+Mg : [10.53   2.106  4.212]
+O : [10.53   2.106  6.318]
+O : [10.53   0.     4.212]
+O : [8.424 2.106 4.212]
+O : [8.424 0.    6.318]
+Mg : [8.424 0.    8.424]
+Mg : [ 8.424  2.106 10.53 ]
+Mg : [10.53  0.   10.53]
+Mg : [10.53   2.106  8.424]
+O : [10.53   2.106 10.53 ]
+O : [10.53   0.     8.424]
+O : [8.424 2.106 8.424]
+O : [ 8.424  0.    10.53 ]
+Mg : [ 8.424  0.    12.636]
+Mg : [ 8.424  2.106 14.742]
+Mg : [10.53   0.    14.742]
+Mg : [10.53   2.106 12.636]
+O : [10.53   2.106 14.742]
+O : [10.53   0.    12.636]
+O : [ 8.424  2.106 12.636]
+O : [ 8.424  0.    14.742]
+Mg : [8.424 4.212 0.   ]
+Mg : [8.424 6.318 2.106]
+Mg : [10.53   4.212  2.106]
+Mg : [10.53   6.318  0.   ]
+O : [10.53   6.318  2.106]
+O : [10.53   4.212  0.   ]
+O : [8.424 6.318 0.   ]
+O : [8.424 4.212 2.106]
+Mg : [8.424 4.212 4.212]
+Mg : [8.424 6.318 6.318]
+Mg : [10.53   4.212  6.318]
+Mg : [10.53   6.318  4.212]
+O : [10.53   6.318  6.318]
+O : [10.53   4.212  4.212]
+O : [8.424 6.318 4.212]
+O : [8.424 4.212 6.318]
+Mg : [8.424 4.212 8.424]
+Mg : [ 8.424  6.318 10.53 ]
+Mg : [10.53   4.212 10.53 ]
+Mg : [10.53   6.318  8.424]
+O : [10.53   6.318 10.53 ]
+O : [10.53   4.212  8.424]
+O : [8.424 6.318 8.424]
+O : [ 8.424  4.212 10.53 ]
+Mg : [ 8.424  4.212 12.636]
+Mg : [ 8.424  6.318 14.742]
+Mg : [10.53   4.212 14.742]
+Mg : [10.53   6.318 12.636]
+O : [10.53   6.318 14.742]
+O : [10.53   4.212 12.636]
+O : [ 8.424  6.318 12.636]
+O : [ 8.424  4.212 14.742]
+Mg : [8.424 8.424 0.   ]
+Mg : [ 8.424 10.53   2.106]
+Mg : [10.53   8.424  2.106]
+Mg : [10.53 10.53  0.  ]
+O : [10.53  10.53   2.106]
+O : [10.53   8.424  0.   ]
+O : [ 8.424 10.53   0.   ]
+O : [8.424 8.424 2.106]
+Mg : [8.424 8.424 4.212]
+Mg : [ 8.424 10.53   6.318]
+Mg : [10.53   8.424  6.318]
+Mg : [10.53  10.53   4.212]
+O : [10.53  10.53   6.318]
+O : [10.53   8.424  4.212]
+O : [ 8.424 10.53   4.212]
+O : [8.424 8.424 6.318]
+Mg : [8.424 8.424 8.424]
+Mg : [ 8.424 10.53  10.53 ]
+Mg : [10.53   8.424 10.53 ]
+Mg : [10.53  10.53   8.424]
+O : [10.53 10.53 10.53]
+O : [10.53   8.424  8.424]
+O : [ 8.424 10.53   8.424]
+O : [ 8.424  8.424 10.53 ]
+Mg : [ 8.424  8.424 12.636]
+Mg : [ 8.424 10.53  14.742]
+Mg : [10.53   8.424 14.742]
+Mg : [10.53  10.53  12.636]
+O : [10.53  10.53  14.742]
+O : [10.53   8.424 12.636]
+O : [ 8.424 10.53  12.636]
+O : [ 8.424  8.424 14.742]
+Mg : [ 8.424 12.636  0.   ]
+Mg : [ 8.424 14.742  2.106]
+Mg : [10.53  12.636  2.106]
+Mg : [10.53  14.742  0.   ]
+O : [10.53  14.742  2.106]
+O : [10.53  12.636  0.   ]
+O : [ 8.424 14.742  0.   ]
+O : [ 8.424 12.636  2.106]
+Mg : [ 8.424 12.636  4.212]
+Mg : [ 8.424 14.742  6.318]
+Mg : [10.53  12.636  6.318]
+Mg : [10.53  14.742  4.212]
+O : [10.53  14.742  6.318]
+O : [10.53  12.636  4.212]
+O : [ 8.424 14.742  4.212]
+O : [ 8.424 12.636  6.318]
+Mg : [ 8.424 12.636  8.424]
+Mg : [ 8.424 14.742 10.53 ]
+Mg : [10.53  12.636 10.53 ]
+Mg : [10.53  14.742  8.424]
+O : [10.53  14.742 10.53 ]
+O : [10.53  12.636  8.424]
+O : [ 8.424 14.742  8.424]
+O : [ 8.424 12.636 10.53 ]
+Mg : [ 8.424 12.636 12.636]
+Mg : [ 8.424 14.742 14.742]
+Mg : [10.53  12.636 14.742]
+Mg : [10.53  14.742 12.636]
+O : [10.53  14.742 14.742]
+O : [10.53  12.636 12.636]
+O : [ 8.424 14.742 12.636]
+O : [ 8.424 12.636 14.742]
+Mg : [12.636  0.     0.   ]
+Mg : [12.636  2.106  2.106]
+Mg : [14.742  0.     2.106]
+Mg : [14.742  2.106  0.   ]
+O : [14.742  2.106  2.106]
+O : [14.742  0.     0.   ]
+O : [12.636  2.106  0.   ]
+O : [12.636  0.     2.106]
+Mg : [12.636  0.     4.212]
+Mg : [12.636  2.106  6.318]
+Mg : [14.742  0.     6.318]
+Mg : [14.742  2.106  4.212]
+O : [14.742  2.106  6.318]
+O : [14.742  0.     4.212]
+O : [12.636  2.106  4.212]
+O : [12.636  0.     6.318]
+Mg : [12.636  0.     8.424]
+Mg : [12.636  2.106 10.53 ]
+Mg : [14.742  0.    10.53 ]
+Mg : [14.742  2.106  8.424]
+O : [14.742  2.106 10.53 ]
+O : [14.742  0.     8.424]
+O : [12.636  2.106  8.424]
+O : [12.636  0.    10.53 ]
+Mg : [12.636  0.    12.636]
+Mg : [12.636  2.106 14.742]
+Mg : [14.742  0.    14.742]
+Mg : [14.742  2.106 12.636]
+O : [14.742  2.106 14.742]
+O : [14.742  0.    12.636]
+O : [12.636  2.106 12.636]
+O : [12.636  0.    14.742]
+Mg : [12.636  4.212  0.   ]
+Mg : [12.636  6.318  2.106]
+Mg : [14.742  4.212  2.106]
+Mg : [14.742  6.318  0.   ]
+O : [14.742  6.318  2.106]
+O : [14.742  4.212  0.   ]
+O : [12.636  6.318  0.   ]
+O : [12.636  4.212  2.106]
+Mg : [12.636  4.212  4.212]
+Mg : [12.636  6.318  6.318]
+Mg : [14.742  4.212  6.318]
+Mg : [14.742  6.318  4.212]
+O : [14.742  6.318  6.318]
+O : [14.742  4.212  4.212]
+O : [12.636  6.318  4.212]
+O : [12.636  4.212  6.318]
+Mg : [12.636  4.212  8.424]
+Mg : [12.636  6.318 10.53 ]
+Mg : [14.742  4.212 10.53 ]
+Mg : [14.742  6.318  8.424]
+O : [14.742  6.318 10.53 ]
+O : [14.742  4.212  8.424]
+O : [12.636  6.318  8.424]
+O : [12.636  4.212 10.53 ]
+Mg : [12.636  4.212 12.636]
+Mg : [12.636  6.318 14.742]
+Mg : [14.742  4.212 14.742]
+Mg : [14.742  6.318 12.636]
+O : [14.742  6.318 14.742]
+O : [14.742  4.212 12.636]
+O : [12.636  6.318 12.636]
+O : [12.636  4.212 14.742]
+Mg : [12.636  8.424  0.   ]
+Mg : [12.636 10.53   2.106]
+Mg : [14.742  8.424  2.106]
+Mg : [14.742 10.53   0.   ]
+O : [14.742 10.53   2.106]
+O : [14.742  8.424  0.   ]
+O : [12.636 10.53   0.   ]
+O : [12.636  8.424  2.106]
+Mg : [12.636  8.424  4.212]
+Mg : [12.636 10.53   6.318]
+Mg : [14.742  8.424  6.318]
+Mg : [14.742 10.53   4.212]
+O : [14.742 10.53   6.318]
+O : [14.742  8.424  4.212]
+O : [12.636 10.53   4.212]
+O : [12.636  8.424  6.318]
+Mg : [12.636  8.424  8.424]
+Mg : [12.636 10.53  10.53 ]
+Mg : [14.742  8.424 10.53 ]
+Mg : [14.742 10.53   8.424]
+O : [14.742 10.53  10.53 ]
+O : [14.742  8.424  8.424]
+O : [12.636 10.53   8.424]
+O : [12.636  8.424 10.53 ]
+Mg : [12.636  8.424 12.636]
+Mg : [12.636 10.53  14.742]
+Mg : [14.742  8.424 14.742]
+Mg : [14.742 10.53  12.636]
+O : [14.742 10.53  14.742]
+O : [14.742  8.424 12.636]
+O : [12.636 10.53  12.636]
+O : [12.636  8.424 14.742]
+Mg : [12.636 12.636  0.   ]
+Mg : [12.636 14.742  2.106]
+Mg : [14.742 12.636  2.106]
+Mg : [14.742 14.742  0.   ]
+O : [14.742 14.742  2.106]
+O : [14.742 12.636  0.   ]
+O : [12.636 14.742  0.   ]
+O : [12.636 12.636  2.106]
+Mg : [12.636 12.636  4.212]
+Mg : [12.636 14.742  6.318]
+Mg : [14.742 12.636  6.318]
+Mg : [14.742 14.742  4.212]
+O : [14.742 14.742  6.318]
+O : [14.742 12.636  4.212]
+O : [12.636 14.742  4.212]
+O : [12.636 12.636  6.318]
+Mg : [12.636 12.636  8.424]
+Mg : [12.636 14.742 10.53 ]
+Mg : [14.742 12.636 10.53 ]
+Mg : [14.742 14.742  8.424]
+O : [14.742 14.742 10.53 ]
+O : [14.742 12.636  8.424]
+O : [12.636 14.742  8.424]
+O : [12.636 12.636 10.53 ]
+Mg : [12.636 12.636 12.636]
+Mg : [12.636 14.742 14.742]
+Mg : [14.742 12.636 14.742]
+Mg : [14.742 14.742 12.636]
+O : [14.742 14.742 14.742]
+O : [14.742 12.636 12.636]
+O : [12.636 14.742 12.636]
+O : [12.636 12.636 14.742]
+======================================================================
+[Time: GOSPEL.initialize]: 3.594841 s
+n_cutoff(axis=0) is set to 100.
+n_cutoff(axis=1) is set to 100.
+n_cutoff(axis=2) is set to 100.
+preconditioner:
+ 
+========================= [ Preconditioner ] ========================
+* type             : neumann
+* fp               : DP
+* order            : 8
+* correction_scale : 0.1
+* no_shift_thr     : 10
+* max_order        : 20
+* error_cutoff     : -0.4
+* verbosity        : 1
+* timing           : True
+=====================================================================
+
+[Time: Hamiltonian.__init__]: 0.125623 s
+Warning: Integral of compensated charge density (=0.012176097955377697) should be zero.
+Elapsed time[Density.get_density]: 0.00029587745666503906 sec
+Elapsed time[Density.get_density]: 2.86102294921875e-05 sec
+Elapsed time[gradient]: 0.0007312297821044922 sec
+Elapsed time[gradient]: 0.0005881786346435547 sec
+Elapsed time[divergence]: 0.0005350112915039062 sec
+Elapsed time[PBE_x.compute]: 0.004862070083618164 sec
+Elapsed time[gradient]: 0.0005655288696289062 sec
+0.9847450218426965 2.519842099789747 tensor([0.5282, 0.5165, 0.4827,  ..., 0.4045, 0.4588, 0.4931], device='cuda:0',
+       dtype=torch.float64)
+tensor([4.6981, 4.8038, 5.1409,  ..., 6.1351, 5.4085, 5.0318], device='cuda:0',
+       dtype=torch.float64)
+tensor([0.7214, 0.7118, 0.6827,  ..., 0.6089, 0.6612, 0.6919], device='cuda:0',
+       dtype=torch.float64)
+Elapsed time[gradient]: 0.0005805492401123047 sec
+Elapsed time[divergence]: 0.0005500316619873047 sec
+Elapsed time[PBE_c.compute]: 0.006635427474975586 sec
+Elapsed time[XC_Functional.compute]: 0.011548042297363281 sec
+[Time: Hamiltonian.update]: 0.020755 s
+[Timer] All records have been reset.
+nelec = 2048.0
+[Time: Hamiltonian.get_linear_operator]: 0.000089 s
+-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-* i_iter=1
+[Time: A @ X, B @ X & Redistribution]: 0.290598 s
+[Time: Projection (X.H @ AX)]: 0.048939 s
+[Time: Subspace Diagonalization]: 0.017422 s
+[Time: Rotation]: 0.077692 s
+[Time: Diag. Iter.]: 0.434848 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=2
+[Time: Projection (X.H @ AX)]: 0.037960 s
+[Time: AX - \lambda BX]: 0.025552 s
+[Time: Save History]: 0.000067 s
+[Time: Locking & Fill Block]: 0.000255 s
+[Time: ISF_solver.batch_compute_potential2]: 0.062319 s
+residual = tensor([[-1.5590e-02,  1.1144e-02, -9.0712e-03,  ...,  1.5960e-02,
+         -2.0080e-02,  1.8996e-02],
+        [ 8.3089e-03,  1.1719e-02,  1.4786e-02,  ..., -1.1323e-02,
+         -7.7310e-03, -1.2878e-02],
+        [ 7.0913e-03,  3.3565e-03,  9.5595e-03,  ...,  3.5596e-02,
+         -2.8774e-03, -1.1752e-02],
+        ...,
+        [ 4.0321e-02, -2.0275e-02, -1.4505e-02,  ..., -1.1892e-02,
+          2.8535e-02,  3.6776e-02],
+        [-5.4709e-03, -2.1618e-02,  2.8672e-02,  ...,  1.0551e-02,
+         -1.3836e-02, -2.6657e-02],
+        [ 4.3123e-02, -1.6893e-02, -8.9879e-03,  ..., -1.9619e-02,
+         -8.8158e-03,  7.4239e-06]], device='cuda:0', dtype=torch.float64)
+[Time: ISF_solver.batch_compute_potential2]: 0.050985 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049768 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049778 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049781 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049775 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049765 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049771 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049785 s
+error (using order = 8) =  tensor([[-0.2585, -0.2280, -0.2376,  ..., -0.2597, -0.2801, -0.3152]],
+       device='cuda:0', dtype=torch.float64)
+res norm (Neumann):  tensor([14.4743, 14.7036, 14.6319,  ..., 14.6350, 14.5095, 14.3031],
+       device='cuda:0', dtype=torch.float64)
+[Time: Preconditioning]: 3.381701 s
+[Time: Projection (Ortho.)]: 0.040552 s
+[Time: inv & Cholesky (Ortho.)]: 0.007300 s
+[Time: Rotation (Ortho.)]: 0.037601 s
+[Time: Orthonormalize R]: 0.186033 s
+[Time: A @ R, B @ R & Redistribution]: 0.271060 s
+[Time: Projection (R.H @ AU)]: 0.079059 s
+[Time: Stack U]: 0.027277 s
+[Time: Fill Subspace Matrix]: 0.000121 s
+[Time: Subspace Diagonalization]: 0.041584 s
+[Time: Rotation]: 0.139524 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 4.204979 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=3
+[Time: Projection (X.H @ AX)]: 0.035544 s
+[Time: AX - \lambda BX]: 0.025589 s
+[Time: Save History]: 0.000072 s
+[Time: Locking & Fill Block]: 0.000252 s
+[Time: ISF_solver.batch_compute_potential2]: 0.061970 s
+residual = tensor([[-1.6206e-05,  5.6007e-04,  3.7082e-06,  ...,  2.0351e-03,
+          2.8587e-03,  1.4049e-03],
+        [-2.9238e-04, -5.0607e-05, -2.4202e-04,  ...,  4.2309e-03,
+         -1.1555e-02, -2.1004e-03],
+        [ 4.4277e-05,  1.1379e-04,  6.3278e-04,  ..., -2.5266e-03,
+          3.4013e-03,  8.1518e-03],
+        ...,
+        [-3.9114e-04, -8.8395e-04,  6.7086e-04,  ...,  1.1487e-02,
+         -3.8931e-03, -1.0163e-03],
+        [-4.4549e-04,  5.7081e-04, -1.1078e-04,  ...,  7.4640e-03,
+         -7.5467e-03, -6.5784e-03],
+        [-2.8968e-04,  6.6063e-05, -6.6850e-05,  ...,  1.4018e-02,
+          4.9765e-04, -4.7892e-03]], device='cuda:0', dtype=torch.float64)
+[Time: ISF_solver.batch_compute_potential2]: 0.050932 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049770 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049757 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049802 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049822 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049764 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049760 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049764 s
+error (using order = 8) =  tensor([[-0.9336, -0.9465, -0.9455,  ..., -0.4490, -0.4460, -0.4220]],
+       device='cuda:0', dtype=torch.float64)
+res norm (Neumann):  tensor([0.5762, 0.5674, 0.5758,  ..., 4.3541, 4.4036, 4.4407], device='cuda:0',
+       dtype=torch.float64)
+[Time: Preconditioning]: 3.381762 s
+[Time: Projection (Ortho.)]: 0.039342 s
+[Time: inv & Cholesky (Ortho.)]: 0.007558 s
+[Time: Rotation (Ortho.)]: 0.039399 s
+[Time: Orthonormalize R]: 0.190942 s
+[Time: A @ R, B @ R & Redistribution]: 0.271519 s
+[Time: Projection (R.H @ AU)]: 0.080533 s
+[Time: Stack U]: 0.026969 s
+[Time: Fill Subspace Matrix]: 0.000116 s
+[Time: Subspace Diagonalization]: 0.040761 s
+[Time: Rotation]: 0.140956 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 4.250579 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=4
+[Time: Projection (X.H @ AX)]: 0.050459 s
+[Time: AX - \lambda BX]: 0.025230 s
+[Time: Save History]: 0.000068 s
+[Time: Locking & Fill Block]: 0.000255 s
+[Time: ISF_solver.batch_compute_potential2]: 0.063138 s
+residual = tensor([[ 3.0765e-06, -7.8397e-06,  4.0050e-05,  ...,  3.1836e-04,
+          1.5724e-03, -1.1220e-03],
+        [-1.8484e-05, -2.2637e-05, -1.7638e-05,  ..., -2.1406e-05,
+         -4.0632e-04, -2.3510e-03],
+        [ 3.2263e-06,  4.0490e-05,  2.4094e-06,  ...,  2.2544e-03,
+         -1.2755e-03,  8.8410e-04],
+        ...,
+        [-1.8290e-05,  5.7996e-07, -1.2702e-05,  ..., -6.8012e-04,
+          6.1452e-05,  6.7911e-04],
+        [ 1.6141e-06, -1.2623e-05,  1.2185e-05,  ...,  2.1720e-04,
+          8.6162e-04, -9.1609e-04],
+        [ 3.7873e-05, -2.8542e-05,  8.9983e-06,  ...,  4.1392e-04,
+         -7.4792e-04, -7.9676e-05]], device='cuda:0', dtype=torch.float64)
+[Time: ISF_solver.batch_compute_potential2]: 0.050832 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049761 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049760 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049776 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049773 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049752 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049770 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049750 s
+error (using order = 8) =  tensor([[-0.9838, -0.9729, -0.9785,  ...,  0.0609,  0.0477,  0.0779]],
+       device='cuda:0', dtype=torch.float64)
+res norm (Neumann):  tensor([0.0467, 0.0470, 0.0480,  ..., 1.2199, 1.2001, 1.2413], device='cuda:0',
+       dtype=torch.float64)
+[Time: Preconditioning]: 3.377224 s
+[Time: Projection (Ortho.)]: 0.040163 s
+[Time: inv & Cholesky (Ortho.)]: 0.007637 s
+[Time: Rotation (Ortho.)]: 0.039184 s
+[Time: Orthonormalize R]: 0.195668 s
+[Time: A @ R, B @ R & Redistribution]: 0.271465 s
+[Time: Projection (R.H @ AU)]: 0.080990 s
+[Time: Stack U]: 0.026954 s
+[Time: Fill Subspace Matrix]: 0.000112 s
+[Time: Subspace Diagonalization]: 0.043806 s
+[Time: Rotation]: 0.140272 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 4.267580 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=5
+[Time: Projection (X.H @ AX)]: 0.049854 s
+[Time: AX - \lambda BX]: 0.025267 s
+[Time: Save History]: 0.000071 s
+[Time: Locking & Fill Block]: 0.000257 s
+[Time: ISF_solver.batch_compute_potential2]: 0.062577 s
+residual = tensor([[ 1.1474e-06,  1.4969e-07,  3.0413e-07,  ...,  2.3558e-05,
+          9.7429e-05, -4.0738e-04],
+        [-2.3753e-06,  3.5995e-07, -3.9674e-06,  ...,  3.9573e-04,
+         -2.7290e-04,  5.9322e-04],
+        [-2.4656e-06,  3.4043e-07, -3.2295e-06,  ...,  2.8546e-04,
+          9.5981e-05, -1.8539e-04],
+        ...,
+        [-1.9751e-06,  1.4528e-06,  2.6470e-07,  ..., -1.6698e-04,
+         -5.7651e-04,  5.4024e-05],
+        [-5.1994e-07, -1.0837e-06,  4.0653e-06,  ..., -7.9435e-04,
+         -7.6917e-05,  3.0029e-05],
+        [ 3.1680e-06,  1.8854e-06,  1.4504e-06,  ..., -2.9389e-04,
+         -9.5191e-04,  5.2428e-04]], device='cuda:0', dtype=torch.float64)
+[Time: ISF_solver.batch_compute_potential2]: 0.050851 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049767 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049771 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049752 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049762 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049747 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049769 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049771 s
+error (using order = 8) =  tensor([[-0.9402, -0.9547, -0.9423,  ..., -0.3897, -0.3581, -0.3565]],
+       device='cuda:0', dtype=torch.float64)
+res norm (Neumann):  tensor([0.0038, 0.0041, 0.0043,  ..., 0.5761, 0.5110, 0.5164], device='cuda:0',
+       dtype=torch.float64)
+[Time: Preconditioning]: 3.379010 s
+[Time: Projection (Ortho.)]: 0.039600 s
+[Time: inv & Cholesky (Ortho.)]: 0.006814 s
+[Time: Rotation (Ortho.)]: 0.038149 s
+[Time: Orthonormalize R]: 0.189921 s
+[Time: A @ R, B @ R & Redistribution]: 0.271142 s
+[Time: Projection (R.H @ AU)]: 0.097147 s
+[Time: Stack U]: 0.027155 s
+[Time: Fill Subspace Matrix]: 0.000112 s
+[Time: Subspace Diagonalization]: 0.040302 s
+[Time: Rotation]: 0.142153 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 4.277883 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=6
+[Time: Projection (X.H @ AX)]: 0.047159 s
+[Time: AX - \lambda BX]: 0.025276 s
+[Time: Save History]: 0.000076 s
+[Time: Locking & Fill Block]: 0.000258 s
+[Time: ISF_solver.batch_compute_potential2]: 0.063507 s
+residual = tensor([[-5.2507e-08,  1.4336e-07, -1.5089e-07,  ..., -6.7994e-05,
+         -1.6003e-04, -2.8236e-04],
+        [-2.0787e-07,  1.1102e-07, -3.0939e-07,  ...,  8.1904e-05,
+          5.3093e-05,  2.5121e-06],
+        [-1.4072e-07,  2.0522e-07, -2.6473e-07,  ..., -1.4466e-04,
+         -4.2551e-04, -2.7557e-04],
+        ...,
+        [-1.9497e-08, -3.2239e-07,  7.3721e-08,  ..., -1.3820e-04,
+         -1.1902e-04,  5.8144e-05],
+        [ 7.3919e-09, -1.1444e-07,  1.2172e-07,  ...,  6.8003e-05,
+         -2.0363e-04, -8.0925e-05],
+        [ 3.6809e-07, -1.0436e-07,  7.3793e-08,  ...,  2.2058e-04,
+         -3.1017e-04,  2.9859e-04]], device='cuda:0', dtype=torch.float64)
+[Time: ISF_solver.batch_compute_potential2]: 0.050910 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049754 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049763 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049766 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049771 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049775 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049749 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049768 s
+error (using order = 8) =  tensor([[-0.9600, -0.9479, -0.9560,  ..., -0.3464, -0.3407, -0.3264]],
+       device='cuda:0', dtype=torch.float64)
+res norm (Neumann):  tensor([0.0003, 0.0003, 0.0003,  ..., 0.2188, 0.2239, 0.2259], device='cuda:0',
+       dtype=torch.float64)
+[Time: Preconditioning]: 3.379133 s
+[Time: Projection (Ortho.)]: 0.039445 s
+[Time: inv & Cholesky (Ortho.)]: 0.007476 s
+[Time: Rotation (Ortho.)]: 0.037910 s
+[Time: Orthonormalize R]: 0.189438 s
+[Time: A @ R, B @ R & Redistribution]: 0.271335 s
+[Time: Projection (R.H @ AU)]: 0.081355 s
+[Time: Stack U]: 0.027165 s
+[Time: Fill Subspace Matrix]: 0.000112 s
+[Time: Subspace Diagonalization]: 0.039896 s
+[Time: Rotation]: 0.140738 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 4.258238 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=7
+[Time: Projection (X.H @ AX)]: 0.049516 s
+[Time: AX - \lambda BX]: 0.026448 s
+[Time: Save History]: 0.000076 s
+[Time: Locking & Fill Block]: 0.000254 s
+[Time: ISF_solver.batch_compute_potential2]: 0.062403 s
+residual = tensor([[ 3.3758e-08, -3.3645e-08,  1.1547e-08,  ..., -4.1879e-05,
+          2.2966e-04, -1.8139e-04],
+        [ 2.7461e-09, -4.5468e-09, -1.5008e-08,  ..., -1.7212e-04,
+          1.3362e-06, -5.8448e-05],
+        [ 1.8119e-08, -1.7399e-08, -1.3232e-08,  ..., -4.7456e-05,
+          2.8207e-04, -7.4734e-05],
+        ...,
+        [-1.1449e-08, -8.0364e-09,  3.4845e-09,  ...,  1.6077e-04,
+          2.5784e-05, -3.1246e-05],
+        [-3.3989e-09,  1.7355e-09,  1.3455e-08,  ..., -2.3128e-04,
+          1.9457e-04, -3.5299e-05],
+        [-1.4597e-09,  3.4111e-08, -3.2501e-09,  ...,  1.5257e-04,
+          2.1893e-04,  1.6285e-04]], device='cuda:0', dtype=torch.float64)
+[Time: ISF_solver.batch_compute_potential2]: 0.051012 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049775 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049743 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049780 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049759 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049971 s
+[Time: ISF_solver.batch_compute_potential2]: 0.050049 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049746 s
+error (using order = 8) =  tensor([[-0.9379, -0.9440, -0.9387,  ..., -0.4460, -0.4388, -0.4811]],
+       device='cuda:0', dtype=torch.float64)
+res norm (Neumann):  tensor([1.9955e-05, 2.1316e-05, 2.2719e-05,  ..., 1.7432e-01, 1.7650e-01,
+        1.7528e-01], device='cuda:0', dtype=torch.float64)
+[Time: Preconditioning]: 3.382426 s
+[Time: Projection (Ortho.)]: 0.040338 s
+[Time: inv & Cholesky (Ortho.)]: 0.007528 s
+[Time: Rotation (Ortho.)]: 0.038320 s
+[Time: Orthonormalize R]: 0.191548 s
+[Time: A @ R, B @ R & Redistribution]: 0.272067 s
+[Time: Projection (R.H @ AU)]: 0.079689 s
+[Time: Stack U]: 0.026811 s
+[Time: Fill Subspace Matrix]: 0.000113 s
+[Time: Subspace Diagonalization]: 0.043525 s
+[Time: Rotation]: 0.139718 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 4.267235 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=8
+[Time: Projection (X.H @ AX)]: 0.048941 s
+[Time: AX - \lambda BX]: 0.025248 s
+[Time: Save History]: 0.000078 s
+[Time: Locking & Fill Block]: 0.000254 s
+[Time: ISF_solver.batch_compute_potential2]: 0.063348 s
+residual = tensor([[ 9.9512e-10,  6.0352e-10,  4.3649e-10,  ..., -5.2982e-05,
+          1.5387e-04,  8.5343e-05],
+        [ 9.6749e-10, -1.3732e-09,  2.1499e-09,  ...,  6.1044e-05,
+          3.1915e-05,  5.4186e-05],
+        [ 8.7132e-10,  6.6145e-10,  1.0300e-09,  ...,  3.0404e-05,
+          1.1966e-04,  8.9995e-05],
+        ...,
+        [-1.1056e-10,  6.4153e-10, -1.1557e-09,  ..., -6.7102e-05,
+          8.7957e-05,  3.0121e-05],
+        [-3.0243e-10,  3.3755e-10, -7.7149e-10,  ...,  1.1631e-04,
+          4.4533e-05,  3.3635e-05],
+        [-2.3899e-09, -1.3545e-09, -1.7756e-10,  ..., -7.7156e-05,
+          1.1098e-04, -8.8769e-05]], device='cuda:0', dtype=torch.float64)
+[Time: ISF_solver.batch_compute_potential2]: 0.050833 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049771 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049768 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049747 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049770 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049929 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049774 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049763 s
+error (using order = 8) =  tensor([[-0.9404, -0.9321, -0.9386,  ..., -0.3025, -0.3238, -0.3165]],
+       device='cuda:0', dtype=torch.float64)
+res norm (Neumann):  tensor([1.3800e-06, 1.4581e-06, 1.5536e-06,  ..., 9.3923e-02, 8.9607e-02,
+        9.4778e-02], device='cuda:0', dtype=torch.float64)
+[Time: Preconditioning]: 3.377292 s
+[Time: Projection (Ortho.)]: 0.041213 s
+[Time: inv & Cholesky (Ortho.)]: 0.007288 s
+[Time: Rotation (Ortho.)]: 0.036699 s
+[Time: Orthonormalize R]: 0.191209 s
+[Time: A @ R, B @ R & Redistribution]: 0.271029 s
+[Time: Projection (R.H @ AU)]: 0.078568 s
+[Time: Stack U]: 0.026843 s
+[Time: Fill Subspace Matrix]: 0.000115 s
+[Time: Subspace Diagonalization]: 0.040117 s
+[Time: Rotation]: 0.137649 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 4.252476 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=9
+[Time: Projection (X.H @ AX)]: 0.042696 s
+[Time: AX - \lambda BX]: 0.025266 s
+[Time: Save History]: 0.000078 s
+[Time: Locking & Fill Block]: 0.000262 s
+[Time: ISF_solver.batch_compute_potential2]: 0.061861 s
+residual = tensor([[-2.2382e-10, -8.1230e-11,  4.8778e-11,  ...,  4.4365e-05,
+          1.5261e-04,  4.1401e-05],
+        [-4.8697e-11, -3.3626e-11, -6.0504e-11,  ...,  1.9523e-05,
+         -5.3805e-06,  2.5409e-05],
+        [-1.7161e-10, -6.6767e-11, -5.0026e-11,  ..., -6.4871e-05,
+          1.2518e-04, -2.4606e-05],
+        ...,
+        [ 1.0293e-10,  4.1794e-12,  2.4954e-11,  ...,  1.6391e-04,
+          8.2465e-05, -3.8957e-05],
+        [ 3.2191e-11,  3.9621e-11,  5.7446e-11,  ..., -1.6511e-04,
+         -2.0955e-05, -4.8227e-05],
+        [ 4.2219e-11,  1.7136e-10, -3.3663e-11,  ...,  1.3365e-04,
+          4.1038e-05,  4.6780e-05]], device='cuda:0', dtype=torch.float64)
+[Time: ISF_solver.batch_compute_potential2]: 0.051055 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049752 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049766 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049767 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049744 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049776 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049771 s
+[Time: ISF_solver.batch_compute_potential2]: 0.049764 s
+error (using order = 8) =  tensor([[-0.9171, -0.9211, -0.9171,  ..., -0.3964, -0.3954, -0.3988]],
+       device='cuda:0', dtype=torch.float64)
+res norm (Neumann):  tensor([1.0769e-07, 1.1538e-07, 1.2261e-07,  ..., 9.9184e-02, 8.5685e-02,
+        9.3144e-02], device='cuda:0', dtype=torch.float64)
+[Time: Preconditioning]: 3.379489 s
+[Time: Projection (Ortho.)]: 0.039689 s
+[Time: inv & Cholesky (Ortho.)]: 0.007157 s
+[Time: Rotation (Ortho.)]: 0.038789 s
+[Time: Orthonormalize R]: 0.190940 s
+[Time: A @ R, B @ R & Redistribution]: 0.271201 s
+[Time: Projection (R.H @ AU)]: 0.079883 s
+[Time: Stack U]: 0.027113 s
+[Time: Fill Subspace Matrix]: 0.000118 s
+[Time: Subspace Diagonalization]: 0.040153 s
+[Time: Rotation]: 0.131722 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 4.244170 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=10
+[Time: Projection (X.H @ AX)]: 0.042466 s
+[Time: AX - \lambda BX]: 0.025716 s
+[Time: Save History]: 0.000080 s
+[Time: Locking & Fill Block]: 0.000282 s
+[Time: Diag. Iter.]: 0.123755 s
+[Time: Save History]: 0.000051 s
+* Block Davidson converged at (iter=10/1000, b=1228/2456) with residual norms: tensor([8.4790e-09, 9.0914e-09, 9.5872e-09,  ..., 5.4017e-02, 5.2036e-02,
+        5.6929e-02], device='cuda:0', dtype=torch.float64)
+[Time: davidson]: 34.586060 s
+Saving convergence history...
+result.test.scf1e-4/history/MgO/phase=fixed/pp=TM/cuda=1/thr=1/prec=neumann/outerorder=8/ec=-0.4/scell=4x4x4/pbc=1x1x1/nbands=auto/spacing=0.2/vf=1.2/diag_iter=1000/diag_tol=1e-05/nblock=2/lock=0/fill=0/run-2/history.pt is saved.
+
+======================== Timer Summary ========================
+Sorted by 'total', descending=True:
+Label                                    |     Total(s) | Count
+----------------------------------------------------------------
+davidson                                 |      34.5861 |     1
+Diag. Iter.                              |      34.5817 |    10
+Preconditioning                          |      27.0380 |     8
+V_NL                                     |      21.1249 |    89
+Neumann. (H - e)x                        |      17.6215 |    64
+Neumann. gapp                            |       3.9801 |    64
+ISF_solver.batch_compute_potential2      |       3.6961 |    72
+A @ R, B @ R & Redistribution            |       2.1708 |     8
+Kinetic                                  |       1.7994 |    89
+Orthonormalize R                         |       1.5257 |     8
+Rotation                                 |       1.1904 |     9
+V_loc                                    |       0.7653 |    89
+Projection (R.H @ AU)                    |       0.6572 |     8
+Neumann. gapp (order 0)                  |       0.5600 |     8
+Projection (X.H @ AX)                    |       0.4535 |    10
+Subspace Diagonalization                 |       0.3476 |     9
+Projection (Ortho.)                      |       0.3203 |     8
+Rotation (Ortho.)                        |       0.3060 |     8
+A @ X, B @ X & Redistribution            |       0.2906 |     1
+AX - \lambda BX                          |       0.2296 |     9
+Stack U                                  |       0.2163 |     8
+inv & Cholesky (Ortho.)                  |       0.0588 |     8
+Neumann. residue norm                    |       0.0141 |     8
+Locking & Fill Block                     |       0.0023 |     9
+Fill Subspace Matrix                     |       0.0009 |     8
+Save History                             |       0.0007 |    10
+Hamiltonian.get_linear_operator          |       0.0001 |     1
+----------------------------------------------------------------
+
