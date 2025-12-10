@@ -1,5 +1,5 @@
 # Graph-maker
-make Neumann preconditinoner graph 
+Neumann Preconditioner 의 반복 계산 코드(repeat_test.py)를 이용하여 제작한 결과들의 그래프 형성 코드 
 
 ## 필요 라이브러리
 - Python 3.x
