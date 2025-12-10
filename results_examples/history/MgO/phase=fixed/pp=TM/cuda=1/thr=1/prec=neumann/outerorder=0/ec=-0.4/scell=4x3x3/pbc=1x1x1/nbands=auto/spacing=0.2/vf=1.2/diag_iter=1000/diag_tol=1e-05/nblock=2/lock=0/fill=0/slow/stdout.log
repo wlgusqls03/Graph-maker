@@ -1,0 +1,1719 @@
+torch.backends.cuda.matmul.allow_tf32 : False
+datetime: 2025-11-24 12:37:48.894249
+GOSPEL git commit: gospel: 77621e1fdeff01df1d6adeadd557c056aad278b1
+neumann_precond git commit: neumann_precond: package not found
+args= Namespace(filepath='data/systems/MgO.cif', precond='neumann', inner=None, innerorder='0', outerorder='0', pcg_iter='5', error_cutoff='-0.4', spacing=0.2, nbands=None, supercell=[4, 3, 3], pbc=[1, 1, 1], phase='fixed', density_filename='result.test.scf1e-4/density/MgO/phase=scf/pp=TM/scell=4x3x3/nbands=auto/vf=1.2/spacing=0.2/density.pt', temperature=0.0, scf_print_energies=False, scf_energy_tol=inf, scf_density_tol=0.0001, scf_mixing='potential', virtual_factor=1.2, upf_files=None, pp_type='TM', threads=1, use_cuda=True, warmup=1, diag_iter=1000, diag_tol=1e-05, nblock=2, locking=False, fill_block=False, verbosity=1, seed=1, retHistory='result.test.scf1e-4/history/MgO/phase=fixed/pp=TM/cuda=1/thr=1/prec=neumann/outerorder=0/ec=-0.4/scell=4x3x3/pbc=1x1x1/nbands=auto/spacing=0.2/vf=1.2/diag_iter=1000/diag_tol=1e-05/nblock=2/lock=0/fill=0/run-1/history.pt', merge_iter=5)
+
+======================= [ ParallelHelper ] =========================
+* rank/local_rank : 0/0
+* global_size     : 1
+* backend         : nccl
+* device          : cuda:0
+====================================================================
+
+Number of GPUs detected: 1
+GPU 0: NVIDIA GH200 480GB
+/home/jeheon/programs/gospel/gospel/util.py:557: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  A_torch = torch.sparse_csr_tensor(
+Warm-up finished
+[Timer] All records have been reset.
+Atoms(symbols='Mg144O144', pbc=True, cell=[16.848, 12.636, 12.636], spacegroup_kinds=...)
+Debug: upf_files=['./data/pseudopotentials/TM/data_gga/PSEUDOPOTENTIALS_NC/O.pbe-n-nc.UPF', './data/pseudopotentials/TM/data_gga/PSEUDOPOTENTIALS_NC/Mg.pbe-n-nc.UPF']
+Number of bands: 691
+
+======================= [ ParallelHelper ] =========================
+* rank/local_rank : 0/0
+* global_size     : 1
+* backend         : nccl
+* device          : cuda:0
+====================================================================
+
+
+============================= [ Grid ] =============================
+* cell     (Bohr) : 
+[[31.838  0.     0.   ]
+ [ 0.    23.879  0.   ]
+ [ 0.     0.    23.879]]
+* cell     (ang ) : 
+[[16.848  0.     0.   ]
+ [ 0.    12.636  0.   ]
+ [ 0.     0.    12.636]]
+* spacings (Bohr) : [0.375 0.373 0.373]
+* spacings (ang ) : [0.198 0.197 0.197]
+* gpts            : [85 64 64]
+* ngpts           : 348160
+* pbc             : [ True  True  True]
+* FD_order        : 3
+* center_point    : [15.91905288 11.93928966 11.93928966] (Bohr)
+====================================================================
+
+
+============================ [ Kpoint ] =============================
+* kpts mesh : (1, 1, 1, 'gamma')
+* group_sym : False
+* inv_sym   : True
+* nkpts     : 1
+* nibzkpts  : 1
+Print all k-points and mapping to irreducible k-points
+  1 ->  1 : [0. 0. 0.]
+
+=====================================================================
+
+Debug: _comp_charges_on_grid() with is_parallel=True, is_batch_i_xyz=True
+[Time: Compensation._comp_charges_on_grid]: 0.158189 s
+[Time: Compensation._calc_energy_correction_batch]: 0.001780 s
+[Time: Compensation.__init__]: 0.161877 s
+
+=========================== [ Compensation ] ==========================
+ symbol | r_gauss | r_short (Bohr) | r_comp (Bohr)
+      O |     1.0 |           3.54 |         3.727
+     Mg |     1.0 |           3.39 |         3.577
+=======================================================================
+
+[Time: Filtering.filtering]: 0.003406 s
+[Time: Filtering.filtering]: 0.005375 s
+
+=======================================================================
+* Pseudopotential filtering is applied.
+ symbol | r_short (Bohr) | r_betas (Bohr)
+      O | 3.54  -> 6.15  | [1.27] -> [2.52]
+     Mg | 3.39  -> 5.79  | [3.25, 3.25] -> [5.7, 5.51]
+=======================================================================
+
+[Time: Pseudopotential.calc_local_pot]: 0.510833 s
+[Time: Pseudopotential.__init__]: 0.681926 s
+Debug: * Part time of calc_KB_proj2: (1) 6.723403930664062e-05 sec, (2) 0.8785688877105713 sec, (3) 5.4836273193359375e-06 sec
+[Time: KB_form.calc_KB_proj2]: 0.878713 s
+[Time: KB_form.__init__]: 0.881331 s
+
+========================== [ KB_projector ] ==========================
+* number of atoms : 288
+* use_dense_proj  : True
+ symbol | natoms | nproj each
+     Mg |    144 |          4
+      O |    144 |          3
+======================================================================
+
+[Time: create_Pseudopotential]: 1.577990 s
+
+========================= [ Pseudopotential ] =========================
+* type           : NCPP
+* upf            : 
+	./data/pseudopotentials/TM/data_gga/PSEUDOPOTENTIALS_NC/O.pbe-n-nc.UPF
+	./data/pseudopotentials/TM/data_gga/PSEUDOPOTENTIALS_NC/Mg.pbe-n-nc.UPF
+* NLCC           : True
+* use_comp       : True
+* filtering      : True
+* use_dense_proj : True
+=======================================================================
+
+n_cutoff(axis=0) is set to 100.
+n_cutoff(axis=1) is set to 100.
+n_cutoff(axis=2) is set to 100.
+Elapsed time[create_poisson]: 0.21333003044128418 sec
+
+=========================== [ ISF_solver ] ==========================
+* type          : ISF
+* k_vec         : [0, 0, 0]
+* device        : cuda:0
+* use_MP        : False
+* fp            : DP
+* pbc           : [ True  True  True]
+
+[Print sampled t values]
+* t_val  : tensor([5.1383e-02, 5.7191e-02, 6.7257e-02, 8.0951e-02, 9.7413e-02, 1.1561e-01,
+        1.3439e-01, 1.5259e-01, 1.6905e-01, 1.8274e-01, 1.9281e-01, 1.9862e-01,
+        2.0184e-01, 2.0959e-01, 2.2301e-01, 2.4127e-01, 2.6322e-01, 2.8748e-01,
+        3.1252e-01, 3.3678e-01, 3.5873e-01, 3.7699e-01, 3.9041e-01, 3.9816e-01,
+        4.1475e-01, 4.7671e-01, 5.8408e-01, 7.3015e-01, 9.0573e-01, 1.0998e+00,
+        1.3002e+00, 1.4943e+00, 1.6699e+00, 1.8159e+00, 1.9233e+00, 1.9852e+00,
+        2.1044e+00, 2.6061e+00, 3.7749e+00, 6.2492e+00, 1.1455e+01, 2.2379e+01,
+        4.4684e+01, 8.7301e+01, 1.6002e+02, 2.6491e+02, 3.8372e+02, 4.7518e+02],
+       dtype=torch.float64)
+* wts    : tensor([3.9924e-03, 9.0501e-03, 1.3547e-02, 1.7194e-02, 1.9760e-02, 2.1085e-02,
+        2.1085e-02, 1.9760e-02, 1.7194e-02, 1.3547e-02, 9.0501e-03, 3.9924e-03,
+        5.3232e-03, 1.2067e-02, 1.8063e-02, 2.2925e-02, 2.6347e-02, 2.8113e-02,
+        2.8113e-02, 2.6347e-02, 2.2925e-02, 1.8063e-02, 1.2067e-02, 5.3232e-03,
+        4.2585e-02, 9.6534e-02, 1.4450e-01, 1.8340e-01, 2.1077e-01, 2.2491e-01,
+        2.2491e-01, 2.1077e-01, 1.8340e-01, 1.4450e-01, 9.6534e-02, 4.2585e-02,
+        3.0927e-01, 8.6817e-01, 1.8824e+00, 3.9551e+00, 8.3317e+00, 1.7369e+01,
+        3.4681e+01, 6.3500e+01, 1.0128e+02, 1.3210e+02, 1.2783e+02, 6.9832e+01],
+       device='cuda:0', dtype=torch.float64)
+* t_delta: 500.0
+=====================================================================
+
+
+========================== [ XC_Functional ] ==========================
+* functional : ['gga_x_pbe' 'gga_c_pbe']
+* weight     : [1. 1.]
+
+Functional ID: 101
+Functional Name: gga_x_pbe
+Attributes:
+    Name: Perdew, Burke & Ernzerhof
+    Kind: 0
+  Family: 2
+Citations:
+   J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 77, 3865 (1996)
+   J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 78, 1396 (1997)
+Functional ID: 130
+Functional Name: gga_c_pbe
+Attributes:
+    Name: Perdew, Burke & Ernzerhof
+    Kind: 1
+  Family: 2
+Citations:
+   J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 77, 3865 (1996)
+   J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 78, 1396 (1997)
+=======================================================================
+
+
+========================== [ Occupation ] ==========================
+* smearing    : Fermi-Dirac
+* temperature : 0.0
+* nelec       : 1152.0
+* nspins      : 1
+* nbands      : 691
+* nkpts       : 1
+====================================================================
+
+
+========================= [ Preconditioner ] ========================
+* type  : None
+=====================================================================
+
+
+================ [ Eigensolver(ParallelDavidson) ] =================
+* maxiter            : 1000
+* nblock             : 2
+* locking            : False
+* verbosity          : 1
+* fill_block         : False
+* use_MP             : False
+* MP_dtype           : SP
+* MP_scheme          : 1
+====================================================================
+
+[Time: Pseudopotential.calc_NLCC_core_density]: 0.199626 s
+
+============================ [ Density ] ===========================
+* nelec         : 1152.0
+* nspins        : 1
+* magmom        : 0.0
+* fix_magmom    : True
+* density guess : rhoatom
+* orbital guess : None
+* occ guess     : None
+=====================================================================
+
+=========================[ Input Parameters ]=========================
+{'centered': False,
+ 'convergence': {'bands': 'occupied',
+                 'density_tol': 0.0001,
+                 'diag_tol': 1e-05,
+                 'energy_tol': inf,
+                 'orbital_energy_tol': inf,
+                 'scf_maxiter': 100},
+ 'eigensolver': {'fill_block': False,
+                 'locking': False,
+                 'maxiter': 1000,
+                 'type': 'parallel_davidson',
+                 'verbosity': 1},
+ 'force': {'deriv_comp': True, 'deriv_density': False},
+ 'grid': {'FD_order': 3, 'gpts': None, 'spacing': 0.2},
+ 'group_sym': False,
+ 'hamiltonian': {'multi_dtype': None, 'use_dense_kinetic': False},
+ 'init_guess': {'density': 'rhoatom', 'occ': None, 'orbital': None},
+ 'inv_sym': True,
+ 'iter_type': 'scf',
+ 'kpts': (1, 1, 1, 'gamma'),
+ 'kpts_and_weights': None,
+ 'lbfgs': {'alpha': 1.0, 'beta': 0.5, 'm': 5, 'sigma': 1e-06},
+ 'mixing': {'history': 3,
+            'parameter': 0.2,
+            'pulay_beta': 0.3,
+            'scheme': 'pulay',
+            'what': 'potential'},
+ 'nbands': 691,
+ 'nelec': None,
+ 'occupation': {'MP_order': 2,
+                'fix_magmom': True,
+                'magmom': 0.0,
+                'smearing': 'Fermi-Dirac',
+                'temperature': 0.0},
+ 'output_file': None,
+ 'poisson': None,
+ 'pp': {'NLCC': True,
+        'filtering': True,
+        'num_near_cell': 1,
+        'upf': ['./data/pseudopotentials/TM/data_gga/PSEUDOPOTENTIALS_NC/O.pbe-n-nc.UPF',
+                './data/pseudopotentials/TM/data_gga/PSEUDOPOTENTIALS_NC/Mg.pbe-n-nc.UPF'],
+        'use_comp': True,
+        'use_dense_proj': True},
+ 'precond_type': None,
+ 'print_energies': False,
+ 'random_seed': 42,
+ 'spin': 'unpolarized',
+ 'use_cuda': True,
+ 'use_dense_kinetic': False,
+ 'verbose': 0,
+ 'xc': {'type': 'gga_x_pbe + gga_c_pbe', 'weight': None}}
+
+* pbc                      : [ True  True  True]
+
+* Positions of atoms (ang) :
+Mg : [0. 0. 0.]
+Mg : [0.    2.106 2.106]
+Mg : [2.106 0.    2.106]
+Mg : [2.106 2.106 0.   ]
+O : [2.106 2.106 2.106]
+O : [2.106 0.    0.   ]
+O : [0.    2.106 0.   ]
+O : [0.    0.    2.106]
+Mg : [0.    0.    4.212]
+Mg : [0.    2.106 6.318]
+Mg : [2.106 0.    6.318]
+Mg : [2.106 2.106 4.212]
+O : [2.106 2.106 6.318]
+O : [2.106 0.    4.212]
+O : [0.    2.106 4.212]
+O : [0.    0.    6.318]
+Mg : [0.    0.    8.424]
+Mg : [ 0.     2.106 10.53 ]
+Mg : [ 2.106  0.    10.53 ]
+Mg : [2.106 2.106 8.424]
+O : [ 2.106  2.106 10.53 ]
+O : [2.106 0.    8.424]
+O : [0.    2.106 8.424]
+O : [ 0.    0.   10.53]
+Mg : [0.    4.212 0.   ]
+Mg : [0.    6.318 2.106]
+Mg : [2.106 4.212 2.106]
+Mg : [2.106 6.318 0.   ]
+O : [2.106 6.318 2.106]
+O : [2.106 4.212 0.   ]
+O : [0.    6.318 0.   ]
+O : [0.    4.212 2.106]
+Mg : [0.    4.212 4.212]
+Mg : [0.    6.318 6.318]
+Mg : [2.106 4.212 6.318]
+Mg : [2.106 6.318 4.212]
+O : [2.106 6.318 6.318]
+O : [2.106 4.212 4.212]
+O : [0.    6.318 4.212]
+O : [0.    4.212 6.318]
+Mg : [0.    4.212 8.424]
+Mg : [ 0.     6.318 10.53 ]
+Mg : [ 2.106  4.212 10.53 ]
+Mg : [2.106 6.318 8.424]
+O : [ 2.106  6.318 10.53 ]
+O : [2.106 4.212 8.424]
+O : [0.    6.318 8.424]
+O : [ 0.     4.212 10.53 ]
+Mg : [0.    8.424 0.   ]
+Mg : [ 0.    10.53   2.106]
+Mg : [2.106 8.424 2.106]
+Mg : [ 2.106 10.53   0.   ]
+O : [ 2.106 10.53   2.106]
+O : [2.106 8.424 0.   ]
+O : [ 0.   10.53  0.  ]
+O : [0.    8.424 2.106]
+Mg : [0.    8.424 4.212]
+Mg : [ 0.    10.53   6.318]
+Mg : [2.106 8.424 6.318]
+Mg : [ 2.106 10.53   4.212]
+O : [ 2.106 10.53   6.318]
+O : [2.106 8.424 4.212]
+O : [ 0.    10.53   4.212]
+O : [0.    8.424 6.318]
+Mg : [0.    8.424 8.424]
+Mg : [ 0.   10.53 10.53]
+Mg : [ 2.106  8.424 10.53 ]
+Mg : [ 2.106 10.53   8.424]
+O : [ 2.106 10.53  10.53 ]
+O : [2.106 8.424 8.424]
+O : [ 0.    10.53   8.424]
+O : [ 0.     8.424 10.53 ]
+Mg : [4.212 0.    0.   ]
+Mg : [4.212 2.106 2.106]
+Mg : [6.318 0.    2.106]
+Mg : [6.318 2.106 0.   ]
+O : [6.318 2.106 2.106]
+O : [6.318 0.    0.   ]
+O : [4.212 2.106 0.   ]
+O : [4.212 0.    2.106]
+Mg : [4.212 0.    4.212]
+Mg : [4.212 2.106 6.318]
+Mg : [6.318 0.    6.318]
+Mg : [6.318 2.106 4.212]
+O : [6.318 2.106 6.318]
+O : [6.318 0.    4.212]
+O : [4.212 2.106 4.212]
+O : [4.212 0.    6.318]
+Mg : [4.212 0.    8.424]
+Mg : [ 4.212  2.106 10.53 ]
+Mg : [ 6.318  0.    10.53 ]
+Mg : [6.318 2.106 8.424]
+O : [ 6.318  2.106 10.53 ]
+O : [6.318 0.    8.424]
+O : [4.212 2.106 8.424]
+O : [ 4.212  0.    10.53 ]
+Mg : [4.212 4.212 0.   ]
+Mg : [4.212 6.318 2.106]
+Mg : [6.318 4.212 2.106]
+Mg : [6.318 6.318 0.   ]
+O : [6.318 6.318 2.106]
+O : [6.318 4.212 0.   ]
+O : [4.212 6.318 0.   ]
+O : [4.212 4.212 2.106]
+Mg : [4.212 4.212 4.212]
+Mg : [4.212 6.318 6.318]
+Mg : [6.318 4.212 6.318]
+Mg : [6.318 6.318 4.212]
+O : [6.318 6.318 6.318]
+O : [6.318 4.212 4.212]
+O : [4.212 6.318 4.212]
+O : [4.212 4.212 6.318]
+Mg : [4.212 4.212 8.424]
+Mg : [ 4.212  6.318 10.53 ]
+Mg : [ 6.318  4.212 10.53 ]
+Mg : [6.318 6.318 8.424]
+O : [ 6.318  6.318 10.53 ]
+O : [6.318 4.212 8.424]
+O : [4.212 6.318 8.424]
+O : [ 4.212  4.212 10.53 ]
+Mg : [4.212 8.424 0.   ]
+Mg : [ 4.212 10.53   2.106]
+Mg : [6.318 8.424 2.106]
+Mg : [ 6.318 10.53   0.   ]
+O : [ 6.318 10.53   2.106]
+O : [6.318 8.424 0.   ]
+O : [ 4.212 10.53   0.   ]
+O : [4.212 8.424 2.106]
+Mg : [4.212 8.424 4.212]
+Mg : [ 4.212 10.53   6.318]
+Mg : [6.318 8.424 6.318]
+Mg : [ 6.318 10.53   4.212]
+O : [ 6.318 10.53   6.318]
+O : [6.318 8.424 4.212]
+O : [ 4.212 10.53   4.212]
+O : [4.212 8.424 6.318]
+Mg : [4.212 8.424 8.424]
+Mg : [ 4.212 10.53  10.53 ]
+Mg : [ 6.318  8.424 10.53 ]
+Mg : [ 6.318 10.53   8.424]
+O : [ 6.318 10.53  10.53 ]
+O : [6.318 8.424 8.424]
+O : [ 4.212 10.53   8.424]
+O : [ 4.212  8.424 10.53 ]
+Mg : [8.424 0.    0.   ]
+Mg : [8.424 2.106 2.106]
+Mg : [10.53   0.     2.106]
+Mg : [10.53   2.106  0.   ]
+O : [10.53   2.106  2.106]
+O : [10.53  0.    0.  ]
+O : [8.424 2.106 0.   ]
+O : [8.424 0.    2.106]
+Mg : [8.424 0.    4.212]
+Mg : [8.424 2.106 6.318]
+Mg : [10.53   0.     6.318]
+Mg : [10.53   2.106  4.212]
+O : [10.53   2.106  6.318]
+O : [10.53   0.     4.212]
+O : [8.424 2.106 4.212]
+O : [8.424 0.    6.318]
+Mg : [8.424 0.    8.424]
+Mg : [ 8.424  2.106 10.53 ]
+Mg : [10.53  0.   10.53]
+Mg : [10.53   2.106  8.424]
+O : [10.53   2.106 10.53 ]
+O : [10.53   0.     8.424]
+O : [8.424 2.106 8.424]
+O : [ 8.424  0.    10.53 ]
+Mg : [8.424 4.212 0.   ]
+Mg : [8.424 6.318 2.106]
+Mg : [10.53   4.212  2.106]
+Mg : [10.53   6.318  0.   ]
+O : [10.53   6.318  2.106]
+O : [10.53   4.212  0.   ]
+O : [8.424 6.318 0.   ]
+O : [8.424 4.212 2.106]
+Mg : [8.424 4.212 4.212]
+Mg : [8.424 6.318 6.318]
+Mg : [10.53   4.212  6.318]
+Mg : [10.53   6.318  4.212]
+O : [10.53   6.318  6.318]
+O : [10.53   4.212  4.212]
+O : [8.424 6.318 4.212]
+O : [8.424 4.212 6.318]
+Mg : [8.424 4.212 8.424]
+Mg : [ 8.424  6.318 10.53 ]
+Mg : [10.53   4.212 10.53 ]
+Mg : [10.53   6.318  8.424]
+O : [10.53   6.318 10.53 ]
+O : [10.53   4.212  8.424]
+O : [8.424 6.318 8.424]
+O : [ 8.424  4.212 10.53 ]
+Mg : [8.424 8.424 0.   ]
+Mg : [ 8.424 10.53   2.106]
+Mg : [10.53   8.424  2.106]
+Mg : [10.53 10.53  0.  ]
+O : [10.53  10.53   2.106]
+O : [10.53   8.424  0.   ]
+O : [ 8.424 10.53   0.   ]
+O : [8.424 8.424 2.106]
+Mg : [8.424 8.424 4.212]
+Mg : [ 8.424 10.53   6.318]
+Mg : [10.53   8.424  6.318]
+Mg : [10.53  10.53   4.212]
+O : [10.53  10.53   6.318]
+O : [10.53   8.424  4.212]
+O : [ 8.424 10.53   4.212]
+O : [8.424 8.424 6.318]
+Mg : [8.424 8.424 8.424]
+Mg : [ 8.424 10.53  10.53 ]
+Mg : [10.53   8.424 10.53 ]
+Mg : [10.53  10.53   8.424]
+O : [10.53 10.53 10.53]
+O : [10.53   8.424  8.424]
+O : [ 8.424 10.53   8.424]
+O : [ 8.424  8.424 10.53 ]
+Mg : [12.636  0.     0.   ]
+Mg : [12.636  2.106  2.106]
+Mg : [14.742  0.     2.106]
+Mg : [14.742  2.106  0.   ]
+O : [14.742  2.106  2.106]
+O : [14.742  0.     0.   ]
+O : [12.636  2.106  0.   ]
+O : [12.636  0.     2.106]
+Mg : [12.636  0.     4.212]
+Mg : [12.636  2.106  6.318]
+Mg : [14.742  0.     6.318]
+Mg : [14.742  2.106  4.212]
+O : [14.742  2.106  6.318]
+O : [14.742  0.     4.212]
+O : [12.636  2.106  4.212]
+O : [12.636  0.     6.318]
+Mg : [12.636  0.     8.424]
+Mg : [12.636  2.106 10.53 ]
+Mg : [14.742  0.    10.53 ]
+Mg : [14.742  2.106  8.424]
+O : [14.742  2.106 10.53 ]
+O : [14.742  0.     8.424]
+O : [12.636  2.106  8.424]
+O : [12.636  0.    10.53 ]
+Mg : [12.636  4.212  0.   ]
+Mg : [12.636  6.318  2.106]
+Mg : [14.742  4.212  2.106]
+Mg : [14.742  6.318  0.   ]
+O : [14.742  6.318  2.106]
+O : [14.742  4.212  0.   ]
+O : [12.636  6.318  0.   ]
+O : [12.636  4.212  2.106]
+Mg : [12.636  4.212  4.212]
+Mg : [12.636  6.318  6.318]
+Mg : [14.742  4.212  6.318]
+Mg : [14.742  6.318  4.212]
+O : [14.742  6.318  6.318]
+O : [14.742  4.212  4.212]
+O : [12.636  6.318  4.212]
+O : [12.636  4.212  6.318]
+Mg : [12.636  4.212  8.424]
+Mg : [12.636  6.318 10.53 ]
+Mg : [14.742  4.212 10.53 ]
+Mg : [14.742  6.318  8.424]
+O : [14.742  6.318 10.53 ]
+O : [14.742  4.212  8.424]
+O : [12.636  6.318  8.424]
+O : [12.636  4.212 10.53 ]
+Mg : [12.636  8.424  0.   ]
+Mg : [12.636 10.53   2.106]
+Mg : [14.742  8.424  2.106]
+Mg : [14.742 10.53   0.   ]
+O : [14.742 10.53   2.106]
+O : [14.742  8.424  0.   ]
+O : [12.636 10.53   0.   ]
+O : [12.636  8.424  2.106]
+Mg : [12.636  8.424  4.212]
+Mg : [12.636 10.53   6.318]
+Mg : [14.742  8.424  6.318]
+Mg : [14.742 10.53   4.212]
+O : [14.742 10.53   6.318]
+O : [14.742  8.424  4.212]
+O : [12.636 10.53   4.212]
+O : [12.636  8.424  6.318]
+Mg : [12.636  8.424  8.424]
+Mg : [12.636 10.53  10.53 ]
+Mg : [14.742  8.424 10.53 ]
+Mg : [14.742 10.53   8.424]
+O : [14.742 10.53  10.53 ]
+O : [14.742  8.424  8.424]
+O : [12.636 10.53   8.424]
+O : [12.636  8.424 10.53 ]
+======================================================================
+[Time: GOSPEL.initialize]: 2.018560 s
+n_cutoff(axis=0) is set to 100.
+n_cutoff(axis=1) is set to 100.
+n_cutoff(axis=2) is set to 100.
+preconditioner:
+ 
+========================= [ Preconditioner ] ========================
+* type             : neumann
+* fp               : DP
+* order            : 0
+* correction_scale : 0.1
+* no_shift_thr     : 10
+* max_order        : 20
+* error_cutoff     : -0.4
+* verbosity        : 1
+* timing           : True
+=====================================================================
+
+[Time: Hamiltonian.__init__]: 0.067839 s
+Warning: Integral of compensated charge density (=0.00687277553288343) should be zero.
+Elapsed time[Density.get_density]: 0.00032806396484375 sec
+Elapsed time[Density.get_density]: 2.0742416381835938e-05 sec
+Elapsed time[gradient]: 0.0006728172302246094 sec
+Elapsed time[gradient]: 0.0005750656127929688 sec
+Elapsed time[divergence]: 0.0005447864532470703 sec
+Elapsed time[PBE_x.compute]: 0.0032498836517333984 sec
+Elapsed time[gradient]: 0.0005371570587158203 sec
+0.9847450218426965 2.519842099789747 tensor([0.5282, 0.5166, 0.4830,  ..., 0.4053, 0.4592, 0.4933], device='cuda:0',
+       dtype=torch.float64)
+tensor([4.6981, 4.8030, 5.1373,  ..., 6.1227, 5.4034, 5.0300], device='cuda:0',
+       dtype=torch.float64)
+tensor([0.7214, 0.7118, 0.6830,  ..., 0.6097, 0.6616, 0.6920], device='cuda:0',
+       dtype=torch.float64)
+Elapsed time[gradient]: 0.0005521774291992188 sec
+Elapsed time[divergence]: 0.0005319118499755859 sec
+Elapsed time[PBE_c.compute]: 0.006525516510009766 sec
+Elapsed time[XC_Functional.compute]: 0.009824752807617188 sec
+[Time: Hamiltonian.update]: 0.018129 s
+[Timer] All records have been reset.
+nelec = 1152.0
+[Time: Hamiltonian.get_linear_operator]: 0.000086 s
+-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-* i_iter=1
+[Time: A @ X, B @ X & Redistribution]: 0.120976 s
+[Time: Projection (X.H @ AX)]: 0.007344 s
+[Time: Subspace Diagonalization]: 0.006927 s
+[Time: Rotation]: 0.017467 s
+[Time: Diag. Iter.]: 0.152861 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=2
+[Time: Projection (X.H @ AX)]: 0.007323 s
+[Time: AX - \lambda BX]: 0.011168 s
+[Time: Save History]: 0.000063 s
+[Time: Locking & Fill Block]: 0.000251 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017707 s
+[Time: Preconditioning]: 0.020663 s
+[Time: Projection (Ortho.)]: 0.006381 s
+[Time: inv & Cholesky (Ortho.)]: 0.003217 s
+[Time: Rotation (Ortho.)]: 0.008716 s
+[Time: Orthonormalize R]: 0.039366 s
+[Time: A @ R, B @ R & Redistribution]: 0.110580 s
+[Time: Projection (R.H @ AU)]: 0.014750 s
+[Time: Stack U]: 0.009737 s
+[Time: Fill Subspace Matrix]: 0.000113 s
+[Time: Subspace Diagonalization]: 0.016239 s
+[Time: Rotation]: 0.031192 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.266536 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=3
+[Time: Projection (X.H @ AX)]: 0.007528 s
+[Time: AX - \lambda BX]: 0.009871 s
+[Time: Save History]: 0.000062 s
+[Time: Locking & Fill Block]: 0.000227 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017733 s
+[Time: Preconditioning]: 0.020684 s
+[Time: Projection (Ortho.)]: 0.006984 s
+[Time: inv & Cholesky (Ortho.)]: 0.003284 s
+[Time: Rotation (Ortho.)]: 0.008964 s
+[Time: Orthonormalize R]: 0.040623 s
+[Time: A @ R, B @ R & Redistribution]: 0.110959 s
+[Time: Projection (R.H @ AU)]: 0.014724 s
+[Time: Stack U]: 0.009482 s
+[Time: Fill Subspace Matrix]: 0.000112 s
+[Time: Subspace Diagonalization]: 0.016087 s
+[Time: Rotation]: 0.031370 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.273428 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=4
+[Time: Projection (X.H @ AX)]: 0.007530 s
+[Time: AX - \lambda BX]: 0.010047 s
+[Time: Save History]: 0.000065 s
+[Time: Locking & Fill Block]: 0.000216 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017519 s
+[Time: Preconditioning]: 0.020452 s
+[Time: Projection (Ortho.)]: 0.006525 s
+[Time: inv & Cholesky (Ortho.)]: 0.003280 s
+[Time: Rotation (Ortho.)]: 0.008938 s
+[Time: Orthonormalize R]: 0.040203 s
+[Time: A @ R, B @ R & Redistribution]: 0.110605 s
+[Time: Projection (R.H @ AU)]: 0.014721 s
+[Time: Stack U]: 0.009611 s
+[Time: Fill Subspace Matrix]: 0.000110 s
+[Time: Subspace Diagonalization]: 0.016174 s
+[Time: Rotation]: 0.031095 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.272631 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=5
+[Time: Projection (X.H @ AX)]: 0.007803 s
+[Time: AX - \lambda BX]: 0.009977 s
+[Time: Save History]: 0.000065 s
+[Time: Locking & Fill Block]: 0.000229 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017558 s
+[Time: Preconditioning]: 0.020495 s
+[Time: Projection (Ortho.)]: 0.006465 s
+[Time: inv & Cholesky (Ortho.)]: 0.003273 s
+[Time: Rotation (Ortho.)]: 0.009008 s
+[Time: Orthonormalize R]: 0.040132 s
+[Time: A @ R, B @ R & Redistribution]: 0.111268 s
+[Time: Projection (R.H @ AU)]: 0.014759 s
+[Time: Stack U]: 0.009411 s
+[Time: Fill Subspace Matrix]: 0.000112 s
+[Time: Subspace Diagonalization]: 0.016258 s
+[Time: Rotation]: 0.031236 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.273456 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=6
+[Time: Projection (X.H @ AX)]: 0.007812 s
+[Time: AX - \lambda BX]: 0.010020 s
+[Time: Save History]: 0.000066 s
+[Time: Locking & Fill Block]: 0.000232 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017650 s
+[Time: Preconditioning]: 0.021505 s
+[Time: Projection (Ortho.)]: 0.006581 s
+[Time: inv & Cholesky (Ortho.)]: 0.003277 s
+[Time: Rotation (Ortho.)]: 0.008950 s
+[Time: Orthonormalize R]: 0.040251 s
+[Time: A @ R, B @ R & Redistribution]: 0.110899 s
+[Time: Projection (R.H @ AU)]: 0.014727 s
+[Time: Stack U]: 0.009574 s
+[Time: Fill Subspace Matrix]: 0.000109 s
+[Time: Subspace Diagonalization]: 0.016139 s
+[Time: Rotation]: 0.031358 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.274451 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=7
+[Time: Projection (X.H @ AX)]: 0.007586 s
+[Time: AX - \lambda BX]: 0.009980 s
+[Time: Save History]: 0.000063 s
+[Time: Locking & Fill Block]: 0.000234 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017476 s
+[Time: Preconditioning]: 0.020412 s
+[Time: Projection (Ortho.)]: 0.006623 s
+[Time: inv & Cholesky (Ortho.)]: 0.003300 s
+[Time: Rotation (Ortho.)]: 0.009024 s
+[Time: Orthonormalize R]: 0.040198 s
+[Time: A @ R, B @ R & Redistribution]: 0.111184 s
+[Time: Projection (R.H @ AU)]: 0.014748 s
+[Time: Stack U]: 0.009663 s
+[Time: Fill Subspace Matrix]: 0.000121 s
+[Time: Subspace Diagonalization]: 0.016067 s
+[Time: Rotation]: 0.031144 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.273078 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=8
+[Time: Projection (X.H @ AX)]: 0.007756 s
+[Time: AX - \lambda BX]: 0.009929 s
+[Time: Save History]: 0.000064 s
+[Time: Locking & Fill Block]: 0.000223 s
+[Time: ISF_solver.batch_compute_potential2]: 0.018552 s
+[Time: Preconditioning]: 0.021483 s
+[Time: Projection (Ortho.)]: 0.006490 s
+[Time: inv & Cholesky (Ortho.)]: 0.003245 s
+[Time: Rotation (Ortho.)]: 0.008835 s
+[Time: Orthonormalize R]: 0.039840 s
+[Time: A @ R, B @ R & Redistribution]: 0.110640 s
+[Time: Projection (R.H @ AU)]: 0.014725 s
+[Time: Stack U]: 0.009471 s
+[Time: Fill Subspace Matrix]: 0.000113 s
+[Time: Subspace Diagonalization]: 0.016125 s
+[Time: Rotation]: 0.031081 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.273337 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=9
+[Time: Projection (X.H @ AX)]: 0.007377 s
+[Time: AX - \lambda BX]: 0.010328 s
+[Time: Save History]: 0.000068 s
+[Time: Locking & Fill Block]: 0.000251 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017572 s
+[Time: Preconditioning]: 0.020511 s
+[Time: Projection (Ortho.)]: 0.006466 s
+[Time: inv & Cholesky (Ortho.)]: 0.003261 s
+[Time: Rotation (Ortho.)]: 0.009260 s
+[Time: Orthonormalize R]: 0.040233 s
+[Time: A @ R, B @ R & Redistribution]: 0.109964 s
+[Time: Projection (R.H @ AU)]: 0.014736 s
+[Time: Stack U]: 0.009435 s
+[Time: Fill Subspace Matrix]: 0.000107 s
+[Time: Subspace Diagonalization]: 0.016106 s
+[Time: Rotation]: 0.031091 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271909 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=10
+[Time: Projection (X.H @ AX)]: 0.007374 s
+[Time: AX - \lambda BX]: 0.010033 s
+[Time: Save History]: 0.000068 s
+[Time: Locking & Fill Block]: 0.000236 s
+[Time: ISF_solver.batch_compute_potential2]: 0.018575 s
+[Time: Preconditioning]: 0.021497 s
+[Time: Projection (Ortho.)]: 0.006636 s
+[Time: inv & Cholesky (Ortho.)]: 0.003304 s
+[Time: Rotation (Ortho.)]: 0.009028 s
+[Time: Orthonormalize R]: 0.040324 s
+[Time: A @ R, B @ R & Redistribution]: 0.110685 s
+[Time: Projection (R.H @ AU)]: 0.014780 s
+[Time: Stack U]: 0.009532 s
+[Time: Fill Subspace Matrix]: 0.000110 s
+[Time: Subspace Diagonalization]: 0.016084 s
+[Time: Rotation]: 0.031038 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.273582 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=11
+[Time: Projection (X.H @ AX)]: 0.007371 s
+[Time: AX - \lambda BX]: 0.010278 s
+[Time: Save History]: 0.000069 s
+[Time: Locking & Fill Block]: 0.000247 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017471 s
+[Time: Preconditioning]: 0.020407 s
+[Time: Projection (Ortho.)]: 0.006512 s
+[Time: inv & Cholesky (Ortho.)]: 0.003286 s
+[Time: Rotation (Ortho.)]: 0.008989 s
+[Time: Orthonormalize R]: 0.040285 s
+[Time: A @ R, B @ R & Redistribution]: 0.110121 s
+[Time: Projection (R.H @ AU)]: 0.014727 s
+[Time: Stack U]: 0.009519 s
+[Time: Fill Subspace Matrix]: 0.000113 s
+[Time: Subspace Diagonalization]: 0.016262 s
+[Time: Rotation]: 0.031353 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.272472 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=12
+[Time: Projection (X.H @ AX)]: 0.007412 s
+[Time: AX - \lambda BX]: 0.010021 s
+[Time: Save History]: 0.000064 s
+[Time: Locking & Fill Block]: 0.000231 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017566 s
+[Time: Preconditioning]: 0.020499 s
+[Time: Projection (Ortho.)]: 0.006635 s
+[Time: inv & Cholesky (Ortho.)]: 0.003305 s
+[Time: Rotation (Ortho.)]: 0.009000 s
+[Time: Orthonormalize R]: 0.040467 s
+[Time: A @ R, B @ R & Redistribution]: 0.110736 s
+[Time: Projection (R.H @ AU)]: 0.014744 s
+[Time: Stack U]: 0.009465 s
+[Time: Fill Subspace Matrix]: 0.000110 s
+[Time: Subspace Diagonalization]: 0.016110 s
+[Time: Rotation]: 0.031390 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.272973 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=13
+[Time: Projection (X.H @ AX)]: 0.007671 s
+[Time: AX - \lambda BX]: 0.009884 s
+[Time: Save History]: 0.000079 s
+[Time: Locking & Fill Block]: 0.000242 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017489 s
+[Time: Preconditioning]: 0.020429 s
+[Time: Projection (Ortho.)]: 0.006455 s
+[Time: inv & Cholesky (Ortho.)]: 0.003250 s
+[Time: Rotation (Ortho.)]: 0.008831 s
+[Time: Orthonormalize R]: 0.039779 s
+[Time: A @ R, B @ R & Redistribution]: 0.110368 s
+[Time: Projection (R.H @ AU)]: 0.014718 s
+[Time: Stack U]: 0.009575 s
+[Time: Fill Subspace Matrix]: 0.000116 s
+[Time: Subspace Diagonalization]: 0.016042 s
+[Time: Rotation]: 0.031096 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271691 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=14
+[Time: Projection (X.H @ AX)]: 0.007733 s
+[Time: AX - \lambda BX]: 0.010066 s
+[Time: Save History]: 0.000064 s
+[Time: Locking & Fill Block]: 0.000232 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017996 s
+[Time: Preconditioning]: 0.020933 s
+[Time: Projection (Ortho.)]: 0.006515 s
+[Time: inv & Cholesky (Ortho.)]: 0.003251 s
+[Time: Rotation (Ortho.)]: 0.009172 s
+[Time: Orthonormalize R]: 0.040608 s
+[Time: A @ R, B @ R & Redistribution]: 0.109584 s
+[Time: Projection (R.H @ AU)]: 0.014705 s
+[Time: Stack U]: 0.009515 s
+[Time: Fill Subspace Matrix]: 0.000106 s
+[Time: Subspace Diagonalization]: 0.016129 s
+[Time: Rotation]: 0.031280 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.272778 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=15
+[Time: Projection (X.H @ AX)]: 0.007507 s
+[Time: AX - \lambda BX]: 0.010076 s
+[Time: Save History]: 0.000058 s
+[Time: Locking & Fill Block]: 0.000231 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017558 s
+[Time: Preconditioning]: 0.020484 s
+[Time: Projection (Ortho.)]: 0.007003 s
+[Time: inv & Cholesky (Ortho.)]: 0.003286 s
+[Time: Rotation (Ortho.)]: 0.008991 s
+[Time: Orthonormalize R]: 0.040515 s
+[Time: A @ R, B @ R & Redistribution]: 0.109328 s
+[Time: Projection (R.H @ AU)]: 0.014729 s
+[Time: Stack U]: 0.009450 s
+[Time: Fill Subspace Matrix]: 0.000107 s
+[Time: Subspace Diagonalization]: 0.016036 s
+[Time: Rotation]: 0.031121 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271372 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=16
+[Time: Projection (X.H @ AX)]: 0.007736 s
+[Time: AX - \lambda BX]: 0.010088 s
+[Time: Save History]: 0.000060 s
+[Time: Locking & Fill Block]: 0.000222 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017520 s
+[Time: Preconditioning]: 0.020442 s
+[Time: Projection (Ortho.)]: 0.006846 s
+[Time: inv & Cholesky (Ortho.)]: 0.003263 s
+[Time: Rotation (Ortho.)]: 0.008887 s
+[Time: Orthonormalize R]: 0.040354 s
+[Time: A @ R, B @ R & Redistribution]: 0.109036 s
+[Time: Projection (R.H @ AU)]: 0.014781 s
+[Time: Stack U]: 0.009437 s
+[Time: Fill Subspace Matrix]: 0.000109 s
+[Time: Subspace Diagonalization]: 0.016345 s
+[Time: Rotation]: 0.031368 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271773 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=17
+[Time: Projection (X.H @ AX)]: 0.007787 s
+[Time: AX - \lambda BX]: 0.010086 s
+[Time: Save History]: 0.000063 s
+[Time: Locking & Fill Block]: 0.000225 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017721 s
+[Time: Preconditioning]: 0.020654 s
+[Time: Projection (Ortho.)]: 0.006513 s
+[Time: inv & Cholesky (Ortho.)]: 0.003282 s
+[Time: Rotation (Ortho.)]: 0.008925 s
+[Time: Orthonormalize R]: 0.040047 s
+[Time: A @ R, B @ R & Redistribution]: 0.109458 s
+[Time: Projection (R.H @ AU)]: 0.014724 s
+[Time: Stack U]: 0.009459 s
+[Time: Fill Subspace Matrix]: 0.000105 s
+[Time: Subspace Diagonalization]: 0.016007 s
+[Time: Rotation]: 0.031083 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271434 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=18
+[Time: Projection (X.H @ AX)]: 0.007345 s
+[Time: AX - \lambda BX]: 0.010013 s
+[Time: Save History]: 0.000065 s
+[Time: Locking & Fill Block]: 0.000222 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017545 s
+[Time: Preconditioning]: 0.020489 s
+[Time: Projection (Ortho.)]: 0.006482 s
+[Time: inv & Cholesky (Ortho.)]: 0.003258 s
+[Time: Rotation (Ortho.)]: 0.008875 s
+[Time: Orthonormalize R]: 0.039952 s
+[Time: A @ R, B @ R & Redistribution]: 0.108974 s
+[Time: Projection (R.H @ AU)]: 0.014740 s
+[Time: Stack U]: 0.009562 s
+[Time: Fill Subspace Matrix]: 0.000107 s
+[Time: Subspace Diagonalization]: 0.016000 s
+[Time: Rotation]: 0.031026 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270263 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=19
+[Time: Projection (X.H @ AX)]: 0.007406 s
+[Time: AX - \lambda BX]: 0.010006 s
+[Time: Save History]: 0.000077 s
+[Time: Locking & Fill Block]: 0.000229 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017416 s
+[Time: Preconditioning]: 0.020340 s
+[Time: Projection (Ortho.)]: 0.006795 s
+[Time: inv & Cholesky (Ortho.)]: 0.003253 s
+[Time: Rotation (Ortho.)]: 0.008889 s
+[Time: Orthonormalize R]: 0.040102 s
+[Time: A @ R, B @ R & Redistribution]: 0.108593 s
+[Time: Projection (R.H @ AU)]: 0.014695 s
+[Time: Stack U]: 0.009483 s
+[Time: Fill Subspace Matrix]: 0.000101 s
+[Time: Subspace Diagonalization]: 0.016015 s
+[Time: Rotation]: 0.031269 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270054 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=20
+[Time: Projection (X.H @ AX)]: 0.007690 s
+[Time: AX - \lambda BX]: 0.010084 s
+[Time: Save History]: 0.000071 s
+[Time: Locking & Fill Block]: 0.000227 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017594 s
+[Time: Preconditioning]: 0.020535 s
+[Time: Projection (Ortho.)]: 0.006520 s
+[Time: inv & Cholesky (Ortho.)]: 0.003269 s
+[Time: Rotation (Ortho.)]: 0.008922 s
+[Time: Orthonormalize R]: 0.040089 s
+[Time: A @ R, B @ R & Redistribution]: 0.109014 s
+[Time: Projection (R.H @ AU)]: 0.014704 s
+[Time: Stack U]: 0.009499 s
+[Time: Fill Subspace Matrix]: 0.000109 s
+[Time: Subspace Diagonalization]: 0.016020 s
+[Time: Rotation]: 0.031052 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270852 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=21
+[Time: Projection (X.H @ AX)]: 0.007645 s
+[Time: AX - \lambda BX]: 0.009911 s
+[Time: Save History]: 0.000076 s
+[Time: Locking & Fill Block]: 0.000231 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017677 s
+[Time: Preconditioning]: 0.020600 s
+[Time: Projection (Ortho.)]: 0.006964 s
+[Time: inv & Cholesky (Ortho.)]: 0.003271 s
+[Time: Rotation (Ortho.)]: 0.008938 s
+[Time: Orthonormalize R]: 0.040520 s
+[Time: A @ R, B @ R & Redistribution]: 0.109359 s
+[Time: Projection (R.H @ AU)]: 0.014816 s
+[Time: Stack U]: 0.009573 s
+[Time: Fill Subspace Matrix]: 0.000105 s
+[Time: Subspace Diagonalization]: 0.016020 s
+[Time: Rotation]: 0.031332 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271952 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=22
+[Time: Projection (X.H @ AX)]: 0.007498 s
+[Time: AX - \lambda BX]: 0.010123 s
+[Time: Save History]: 0.000063 s
+[Time: Locking & Fill Block]: 0.000225 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017525 s
+[Time: Preconditioning]: 0.020448 s
+[Time: Projection (Ortho.)]: 0.006884 s
+[Time: inv & Cholesky (Ortho.)]: 0.003269 s
+[Time: Rotation (Ortho.)]: 0.008950 s
+[Time: Orthonormalize R]: 0.040464 s
+[Time: A @ R, B @ R & Redistribution]: 0.109133 s
+[Time: Projection (R.H @ AU)]: 0.014733 s
+[Time: Stack U]: 0.009448 s
+[Time: Fill Subspace Matrix]: 0.000107 s
+[Time: Subspace Diagonalization]: 0.016027 s
+[Time: Rotation]: 0.031058 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271124 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=23
+[Time: Projection (X.H @ AX)]: 0.007753 s
+[Time: AX - \lambda BX]: 0.010041 s
+[Time: Save History]: 0.000060 s
+[Time: Locking & Fill Block]: 0.000228 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017484 s
+[Time: Preconditioning]: 0.020402 s
+[Time: Projection (Ortho.)]: 0.006488 s
+[Time: inv & Cholesky (Ortho.)]: 0.003274 s
+[Time: Rotation (Ortho.)]: 0.009173 s
+[Time: Orthonormalize R]: 0.040321 s
+[Time: A @ R, B @ R & Redistribution]: 0.109301 s
+[Time: Projection (R.H @ AU)]: 0.014724 s
+[Time: Stack U]: 0.009518 s
+[Time: Fill Subspace Matrix]: 0.000105 s
+[Time: Subspace Diagonalization]: 0.016266 s
+[Time: Rotation]: 0.031272 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271702 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=24
+[Time: Projection (X.H @ AX)]: 0.007469 s
+[Time: AX - \lambda BX]: 0.010068 s
+[Time: Save History]: 0.000058 s
+[Time: Locking & Fill Block]: 0.000230 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017477 s
+[Time: Preconditioning]: 0.020410 s
+[Time: Projection (Ortho.)]: 0.006633 s
+[Time: inv & Cholesky (Ortho.)]: 0.003291 s
+[Time: Rotation (Ortho.)]: 0.009028 s
+[Time: Orthonormalize R]: 0.040107 s
+[Time: A @ R, B @ R & Redistribution]: 0.108764 s
+[Time: Projection (R.H @ AU)]: 0.014758 s
+[Time: Stack U]: 0.009464 s
+[Time: Fill Subspace Matrix]: 0.000111 s
+[Time: Subspace Diagonalization]: 0.016090 s
+[Time: Rotation]: 0.031151 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270411 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=25
+[Time: Projection (X.H @ AX)]: 0.007697 s
+[Time: AX - \lambda BX]: 0.010000 s
+[Time: Save History]: 0.000064 s
+[Time: Locking & Fill Block]: 0.000223 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017487 s
+[Time: Preconditioning]: 0.020415 s
+[Time: Projection (Ortho.)]: 0.006512 s
+[Time: inv & Cholesky (Ortho.)]: 0.003268 s
+[Time: Rotation (Ortho.)]: 0.008940 s
+[Time: Orthonormalize R]: 0.040039 s
+[Time: A @ R, B @ R & Redistribution]: 0.109031 s
+[Time: Projection (R.H @ AU)]: 0.014713 s
+[Time: Stack U]: 0.009466 s
+[Time: Fill Subspace Matrix]: 0.000108 s
+[Time: Subspace Diagonalization]: 0.016346 s
+[Time: Rotation]: 0.031361 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271156 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=26
+[Time: Projection (X.H @ AX)]: 0.007440 s
+[Time: AX - \lambda BX]: 0.010108 s
+[Time: Save History]: 0.000066 s
+[Time: Locking & Fill Block]: 0.000222 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017462 s
+[Time: Preconditioning]: 0.020403 s
+[Time: Projection (Ortho.)]: 0.006536 s
+[Time: inv & Cholesky (Ortho.)]: 0.003272 s
+[Time: Rotation (Ortho.)]: 0.008908 s
+[Time: Orthonormalize R]: 0.039829 s
+[Time: A @ R, B @ R & Redistribution]: 0.109095 s
+[Time: Projection (R.H @ AU)]: 0.014719 s
+[Time: Stack U]: 0.009457 s
+[Time: Fill Subspace Matrix]: 0.000109 s
+[Time: Subspace Diagonalization]: 0.016220 s
+[Time: Rotation]: 0.031311 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270814 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=27
+[Time: Projection (X.H @ AX)]: 0.007437 s
+[Time: AX - \lambda BX]: 0.010021 s
+[Time: Save History]: 0.000065 s
+[Time: Locking & Fill Block]: 0.000229 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017557 s
+[Time: Preconditioning]: 0.020487 s
+[Time: Projection (Ortho.)]: 0.006454 s
+[Time: inv & Cholesky (Ortho.)]: 0.003246 s
+[Time: Rotation (Ortho.)]: 0.008836 s
+[Time: Orthonormalize R]: 0.039762 s
+[Time: A @ R, B @ R & Redistribution]: 0.108996 s
+[Time: Projection (R.H @ AU)]: 0.014728 s
+[Time: Stack U]: 0.009417 s
+[Time: Fill Subspace Matrix]: 0.000109 s
+[Time: Subspace Diagonalization]: 0.016341 s
+[Time: Rotation]: 0.031183 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270508 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=28
+[Time: Projection (X.H @ AX)]: 0.007455 s
+[Time: AX - \lambda BX]: 0.010156 s
+[Time: Save History]: 0.000066 s
+[Time: Locking & Fill Block]: 0.000229 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017669 s
+[Time: Preconditioning]: 0.020607 s
+[Time: Projection (Ortho.)]: 0.006609 s
+[Time: inv & Cholesky (Ortho.)]: 0.003275 s
+[Time: Rotation (Ortho.)]: 0.008929 s
+[Time: Orthonormalize R]: 0.040195 s
+[Time: A @ R, B @ R & Redistribution]: 0.108939 s
+[Time: Projection (R.H @ AU)]: 0.014741 s
+[Time: Stack U]: 0.009490 s
+[Time: Fill Subspace Matrix]: 0.000110 s
+[Time: Subspace Diagonalization]: 0.016116 s
+[Time: Rotation]: 0.031214 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271078 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=29
+[Time: Projection (X.H @ AX)]: 0.007574 s
+[Time: AX - \lambda BX]: 0.010009 s
+[Time: Save History]: 0.000070 s
+[Time: Locking & Fill Block]: 0.000235 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017530 s
+[Time: Preconditioning]: 0.020469 s
+[Time: Projection (Ortho.)]: 0.006816 s
+[Time: inv & Cholesky (Ortho.)]: 0.003237 s
+[Time: Rotation (Ortho.)]: 0.008819 s
+[Time: Orthonormalize R]: 0.040153 s
+[Time: A @ R, B @ R & Redistribution]: 0.108787 s
+[Time: Projection (R.H @ AU)]: 0.014713 s
+[Time: Stack U]: 0.009576 s
+[Time: Fill Subspace Matrix]: 0.000108 s
+[Time: Subspace Diagonalization]: 0.016114 s
+[Time: Rotation]: 0.031023 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270581 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=30
+[Time: Projection (X.H @ AX)]: 0.007796 s
+[Time: AX - \lambda BX]: 0.010150 s
+[Time: Save History]: 0.000071 s
+[Time: Locking & Fill Block]: 0.000224 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017649 s
+[Time: Preconditioning]: 0.020580 s
+[Time: Projection (Ortho.)]: 0.006586 s
+[Time: inv & Cholesky (Ortho.)]: 0.003275 s
+[Time: Rotation (Ortho.)]: 0.009177 s
+[Time: Orthonormalize R]: 0.040463 s
+[Time: A @ R, B @ R & Redistribution]: 0.109158 s
+[Time: Projection (R.H @ AU)]: 0.014816 s
+[Time: Stack U]: 0.009478 s
+[Time: Fill Subspace Matrix]: 0.000110 s
+[Time: Subspace Diagonalization]: 0.016093 s
+[Time: Rotation]: 0.031077 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271783 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=31
+[Time: Projection (X.H @ AX)]: 0.007508 s
+[Time: AX - \lambda BX]: 0.010087 s
+[Time: Save History]: 0.000061 s
+[Time: Locking & Fill Block]: 0.000231 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017540 s
+[Time: Preconditioning]: 0.020478 s
+[Time: Projection (Ortho.)]: 0.006565 s
+[Time: inv & Cholesky (Ortho.)]: 0.003303 s
+[Time: Rotation (Ortho.)]: 0.009032 s
+[Time: Orthonormalize R]: 0.040087 s
+[Time: A @ R, B @ R & Redistribution]: 0.109173 s
+[Time: Projection (R.H @ AU)]: 0.014702 s
+[Time: Stack U]: 0.009448 s
+[Time: Fill Subspace Matrix]: 0.000109 s
+[Time: Subspace Diagonalization]: 0.016059 s
+[Time: Rotation]: 0.031042 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270655 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=32
+[Time: Projection (X.H @ AX)]: 0.007719 s
+[Time: AX - \lambda BX]: 0.010216 s
+[Time: Save History]: 0.000068 s
+[Time: Locking & Fill Block]: 0.000224 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017583 s
+[Time: Preconditioning]: 0.020518 s
+[Time: Projection (Ortho.)]: 0.006496 s
+[Time: inv & Cholesky (Ortho.)]: 0.003246 s
+[Time: Rotation (Ortho.)]: 0.009162 s
+[Time: Orthonormalize R]: 0.040265 s
+[Time: A @ R, B @ R & Redistribution]: 0.109245 s
+[Time: Projection (R.H @ AU)]: 0.014694 s
+[Time: Stack U]: 0.009510 s
+[Time: Fill Subspace Matrix]: 0.000108 s
+[Time: Subspace Diagonalization]: 0.016093 s
+[Time: Rotation]: 0.031173 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271634 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=33
+[Time: Projection (X.H @ AX)]: 0.007401 s
+[Time: AX - \lambda BX]: 0.010031 s
+[Time: Save History]: 0.000064 s
+[Time: Locking & Fill Block]: 0.000232 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017469 s
+[Time: Preconditioning]: 0.020425 s
+[Time: Projection (Ortho.)]: 0.006739 s
+[Time: inv & Cholesky (Ortho.)]: 0.003287 s
+[Time: Rotation (Ortho.)]: 0.009007 s
+[Time: Orthonormalize R]: 0.040159 s
+[Time: A @ R, B @ R & Redistribution]: 0.109002 s
+[Time: Projection (R.H @ AU)]: 0.014778 s
+[Time: Stack U]: 0.009493 s
+[Time: Fill Subspace Matrix]: 0.000111 s
+[Time: Subspace Diagonalization]: 0.016117 s
+[Time: Rotation]: 0.031086 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270610 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=34
+[Time: Projection (X.H @ AX)]: 0.007380 s
+[Time: AX - \lambda BX]: 0.010110 s
+[Time: Save History]: 0.000062 s
+[Time: Locking & Fill Block]: 0.000231 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017467 s
+[Time: Preconditioning]: 0.020396 s
+[Time: Projection (Ortho.)]: 0.006454 s
+[Time: inv & Cholesky (Ortho.)]: 0.003233 s
+[Time: Rotation (Ortho.)]: 0.008802 s
+[Time: Orthonormalize R]: 0.039645 s
+[Time: A @ R, B @ R & Redistribution]: 0.109258 s
+[Time: Projection (R.H @ AU)]: 0.014720 s
+[Time: Stack U]: 0.009431 s
+[Time: Fill Subspace Matrix]: 0.000109 s
+[Time: Subspace Diagonalization]: 0.016318 s
+[Time: Rotation]: 0.031231 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270725 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=35
+[Time: Projection (X.H @ AX)]: 0.007423 s
+[Time: AX - \lambda BX]: 0.010103 s
+[Time: Save History]: 0.000066 s
+[Time: Locking & Fill Block]: 0.000229 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017481 s
+[Time: Preconditioning]: 0.020404 s
+[Time: Projection (Ortho.)]: 0.006553 s
+[Time: inv & Cholesky (Ortho.)]: 0.003279 s
+[Time: Rotation (Ortho.)]: 0.008920 s
+[Time: Orthonormalize R]: 0.039873 s
+[Time: A @ R, B @ R & Redistribution]: 0.108989 s
+[Time: Projection (R.H @ AU)]: 0.014704 s
+[Time: Stack U]: 0.009519 s
+[Time: Fill Subspace Matrix]: 0.000122 s
+[Time: Subspace Diagonalization]: 0.016056 s
+[Time: Rotation]: 0.031101 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270350 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=36
+[Time: Projection (X.H @ AX)]: 0.007699 s
+[Time: AX - \lambda BX]: 0.010197 s
+[Time: Save History]: 0.000064 s
+[Time: Locking & Fill Block]: 0.000219 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017781 s
+[Time: Preconditioning]: 0.020701 s
+[Time: Projection (Ortho.)]: 0.006502 s
+[Time: inv & Cholesky (Ortho.)]: 0.003278 s
+[Time: Rotation (Ortho.)]: 0.009031 s
+[Time: Orthonormalize R]: 0.040348 s
+[Time: A @ R, B @ R & Redistribution]: 0.109472 s
+[Time: Projection (R.H @ AU)]: 0.014732 s
+[Time: Stack U]: 0.009490 s
+[Time: Fill Subspace Matrix]: 0.000108 s
+[Time: Subspace Diagonalization]: 0.016072 s
+[Time: Rotation]: 0.031122 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271998 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=37
+[Time: Projection (X.H @ AX)]: 0.007651 s
+[Time: AX - \lambda BX]: 0.010098 s
+[Time: Save History]: 0.000064 s
+[Time: Locking & Fill Block]: 0.000226 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017749 s
+[Time: Preconditioning]: 0.020678 s
+[Time: Projection (Ortho.)]: 0.006562 s
+[Time: inv & Cholesky (Ortho.)]: 0.003302 s
+[Time: Rotation (Ortho.)]: 0.009000 s
+[Time: Orthonormalize R]: 0.040159 s
+[Time: A @ R, B @ R & Redistribution]: 0.109001 s
+[Time: Projection (R.H @ AU)]: 0.014718 s
+[Time: Stack U]: 0.009449 s
+[Time: Fill Subspace Matrix]: 0.000109 s
+[Time: Subspace Diagonalization]: 0.016069 s
+[Time: Rotation]: 0.031071 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271055 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=38
+[Time: Projection (X.H @ AX)]: 0.007596 s
+[Time: AX - \lambda BX]: 0.010220 s
+[Time: Save History]: 0.000067 s
+[Time: Locking & Fill Block]: 0.000236 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017508 s
+[Time: Preconditioning]: 0.020448 s
+[Time: Projection (Ortho.)]: 0.006470 s
+[Time: inv & Cholesky (Ortho.)]: 0.003242 s
+[Time: Rotation (Ortho.)]: 0.008832 s
+[Time: Orthonormalize R]: 0.039789 s
+[Time: A @ R, B @ R & Redistribution]: 0.109257 s
+[Time: Projection (R.H @ AU)]: 0.014724 s
+[Time: Stack U]: 0.009406 s
+[Time: Fill Subspace Matrix]: 0.000105 s
+[Time: Subspace Diagonalization]: 0.016355 s
+[Time: Rotation]: 0.031311 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271268 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=39
+[Time: Projection (X.H @ AX)]: 0.007763 s
+[Time: AX - \lambda BX]: 0.010052 s
+[Time: Save History]: 0.000068 s
+[Time: Locking & Fill Block]: 0.000228 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017630 s
+[Time: Preconditioning]: 0.020568 s
+[Time: Projection (Ortho.)]: 0.006590 s
+[Time: inv & Cholesky (Ortho.)]: 0.003276 s
+[Time: Rotation (Ortho.)]: 0.009181 s
+[Time: Orthonormalize R]: 0.040486 s
+[Time: A @ R, B @ R & Redistribution]: 0.109511 s
+[Time: Projection (R.H @ AU)]: 0.014730 s
+[Time: Stack U]: 0.009590 s
+[Time: Fill Subspace Matrix]: 0.000105 s
+[Time: Subspace Diagonalization]: 0.016053 s
+[Time: Rotation]: 0.031175 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.272048 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=40
+[Time: Projection (X.H @ AX)]: 0.007488 s
+[Time: AX - \lambda BX]: 0.010136 s
+[Time: Save History]: 0.000073 s
+[Time: Locking & Fill Block]: 0.000224 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017577 s
+[Time: Preconditioning]: 0.020516 s
+[Time: Projection (Ortho.)]: 0.006567 s
+[Time: inv & Cholesky (Ortho.)]: 0.003294 s
+[Time: Rotation (Ortho.)]: 0.009005 s
+[Time: Orthonormalize R]: 0.040079 s
+[Time: A @ R, B @ R & Redistribution]: 0.109100 s
+[Time: Projection (R.H @ AU)]: 0.014756 s
+[Time: Stack U]: 0.009500 s
+[Time: Fill Subspace Matrix]: 0.000107 s
+[Time: Subspace Diagonalization]: 0.016055 s
+[Time: Rotation]: 0.031075 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270918 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=41
+[Time: Projection (X.H @ AX)]: 0.007371 s
+[Time: AX - \lambda BX]: 0.010067 s
+[Time: Save History]: 0.000068 s
+[Time: Locking & Fill Block]: 0.000227 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017540 s
+[Time: Preconditioning]: 0.020466 s
+[Time: Projection (Ortho.)]: 0.006425 s
+[Time: inv & Cholesky (Ortho.)]: 0.003234 s
+[Time: Rotation (Ortho.)]: 0.008776 s
+[Time: Orthonormalize R]: 0.039536 s
+[Time: A @ R, B @ R & Redistribution]: 0.109668 s
+[Time: Projection (R.H @ AU)]: 0.014721 s
+[Time: Stack U]: 0.009457 s
+[Time: Fill Subspace Matrix]: 0.000104 s
+[Time: Subspace Diagonalization]: 0.016057 s
+[Time: Rotation]: 0.031049 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270559 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=42
+[Time: Projection (X.H @ AX)]: 0.007393 s
+[Time: AX - \lambda BX]: 0.010205 s
+[Time: Save History]: 0.000064 s
+[Time: Locking & Fill Block]: 0.000218 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017546 s
+[Time: Preconditioning]: 0.020478 s
+[Time: Projection (Ortho.)]: 0.006660 s
+[Time: inv & Cholesky (Ortho.)]: 0.003307 s
+[Time: Rotation (Ortho.)]: 0.009048 s
+[Time: Orthonormalize R]: 0.040147 s
+[Time: A @ R, B @ R & Redistribution]: 0.108742 s
+[Time: Projection (R.H @ AU)]: 0.014777 s
+[Time: Stack U]: 0.009577 s
+[Time: Fill Subspace Matrix]: 0.000111 s
+[Time: Subspace Diagonalization]: 0.016065 s
+[Time: Rotation]: 0.031033 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270542 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=43
+[Time: Projection (X.H @ AX)]: 0.007373 s
+[Time: AX - \lambda BX]: 0.010133 s
+[Time: Save History]: 0.000057 s
+[Time: Locking & Fill Block]: 0.000228 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017617 s
+[Time: Preconditioning]: 0.020551 s
+[Time: Projection (Ortho.)]: 0.006465 s
+[Time: inv & Cholesky (Ortho.)]: 0.003241 s
+[Time: Rotation (Ortho.)]: 0.009081 s
+[Time: Orthonormalize R]: 0.040130 s
+[Time: A @ R, B @ R & Redistribution]: 0.109406 s
+[Time: Projection (R.H @ AU)]: 0.014748 s
+[Time: Stack U]: 0.009449 s
+[Time: Fill Subspace Matrix]: 0.000106 s
+[Time: Subspace Diagonalization]: 0.016406 s
+[Time: Rotation]: 0.031406 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271684 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=44
+[Time: Projection (X.H @ AX)]: 0.007430 s
+[Time: AX - \lambda BX]: 0.010161 s
+[Time: Save History]: 0.000063 s
+[Time: Locking & Fill Block]: 0.000228 s
+[Time: ISF_solver.batch_compute_potential2]: 0.021109 s
+[Time: Preconditioning]: 0.024045 s
+[Time: Projection (Ortho.)]: 0.006548 s
+[Time: inv & Cholesky (Ortho.)]: 0.003241 s
+[Time: Rotation (Ortho.)]: 0.008916 s
+[Time: Orthonormalize R]: 0.039965 s
+[Time: A @ R, B @ R & Redistribution]: 0.108942 s
+[Time: Projection (R.H @ AU)]: 0.014702 s
+[Time: Stack U]: 0.009481 s
+[Time: Fill Subspace Matrix]: 0.000108 s
+[Time: Subspace Diagonalization]: 0.016044 s
+[Time: Rotation]: 0.031032 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.273971 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=45
+[Time: Projection (X.H @ AX)]: 0.007521 s
+[Time: AX - \lambda BX]: 0.010100 s
+[Time: Save History]: 0.000071 s
+[Time: Locking & Fill Block]: 0.000232 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017648 s
+[Time: Preconditioning]: 0.020579 s
+[Time: Projection (Ortho.)]: 0.006513 s
+[Time: inv & Cholesky (Ortho.)]: 0.003263 s
+[Time: Rotation (Ortho.)]: 0.008888 s
+[Time: Orthonormalize R]: 0.039820 s
+[Time: A @ R, B @ R & Redistribution]: 0.109085 s
+[Time: Projection (R.H @ AU)]: 0.014757 s
+[Time: Stack U]: 0.009489 s
+[Time: Fill Subspace Matrix]: 0.000108 s
+[Time: Subspace Diagonalization]: 0.016069 s
+[Time: Rotation]: 0.031024 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270561 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=46
+[Time: Projection (X.H @ AX)]: 0.007681 s
+[Time: AX - \lambda BX]: 0.010268 s
+[Time: Save History]: 0.000064 s
+[Time: Locking & Fill Block]: 0.000217 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017519 s
+[Time: Preconditioning]: 0.020447 s
+[Time: Projection (Ortho.)]: 0.006858 s
+[Time: inv & Cholesky (Ortho.)]: 0.003267 s
+[Time: Rotation (Ortho.)]: 0.009162 s
+[Time: Orthonormalize R]: 0.040596 s
+[Time: A @ R, B @ R & Redistribution]: 0.109515 s
+[Time: Projection (R.H @ AU)]: 0.014736 s
+[Time: Stack U]: 0.009465 s
+[Time: Fill Subspace Matrix]: 0.000107 s
+[Time: Subspace Diagonalization]: 0.016060 s
+[Time: Rotation]: 0.031136 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.272195 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=47
+[Time: Projection (X.H @ AX)]: 0.007409 s
+[Time: AX - \lambda BX]: 0.010102 s
+[Time: Save History]: 0.000064 s
+[Time: Locking & Fill Block]: 0.000223 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017589 s
+[Time: Preconditioning]: 0.020522 s
+[Time: Projection (Ortho.)]: 0.006965 s
+[Time: inv & Cholesky (Ortho.)]: 0.003286 s
+[Time: Rotation (Ortho.)]: 0.009001 s
+[Time: Orthonormalize R]: 0.040398 s
+[Time: A @ R, B @ R & Redistribution]: 0.109201 s
+[Time: Projection (R.H @ AU)]: 0.014724 s
+[Time: Stack U]: 0.009451 s
+[Time: Fill Subspace Matrix]: 0.000104 s
+[Time: Subspace Diagonalization]: 0.016053 s
+[Time: Rotation]: 0.031043 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.271013 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=48
+[Time: Projection (X.H @ AX)]: 0.007688 s
+[Time: AX - \lambda BX]: 0.010295 s
+[Time: Save History]: 0.000067 s
+[Time: Locking & Fill Block]: 0.000221 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017586 s
+[Time: Preconditioning]: 0.020509 s
+[Time: Projection (Ortho.)]: 0.006515 s
+[Time: inv & Cholesky (Ortho.)]: 0.003240 s
+[Time: Rotation (Ortho.)]: 0.008857 s
+[Time: Orthonormalize R]: 0.039910 s
+[Time: A @ R, B @ R & Redistribution]: 0.108855 s
+[Time: Projection (R.H @ AU)]: 0.014736 s
+[Time: Stack U]: 0.009477 s
+[Time: Fill Subspace Matrix]: 0.000116 s
+[Time: Subspace Diagonalization]: 0.016088 s
+[Time: Rotation]: 0.031071 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270761 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=49
+[Time: Projection (X.H @ AX)]: 0.007358 s
+[Time: AX - \lambda BX]: 0.010159 s
+[Time: Save History]: 0.000063 s
+[Time: Locking & Fill Block]: 0.000225 s
+[Time: ISF_solver.batch_compute_potential2]: 0.017411 s
+[Time: Preconditioning]: 0.020333 s
+[Time: Projection (Ortho.)]: 0.006574 s
+[Time: inv & Cholesky (Ortho.)]: 0.003292 s
+[Time: Rotation (Ortho.)]: 0.008993 s
+[Time: Orthonormalize R]: 0.039963 s
+[Time: A @ R, B @ R & Redistribution]: 0.108966 s
+[Time: Projection (R.H @ AU)]: 0.014773 s
+[Time: Stack U]: 0.009494 s
+[Time: Fill Subspace Matrix]: 0.000106 s
+[Time: Subspace Diagonalization]: 0.016042 s
+[Time: Rotation]: 0.031051 s
+Stop block expansion. (2 by 2)
+[Time: Diag. Iter.]: 0.270263 s
+
+=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=*=* i_iter=50
+[Time: Projection (X.H @ AX)]: 0.007403 s
+[Time: AX - \lambda BX]: 0.010160 s
+[Time: Save History]: 0.000064 s
+[Time: Locking & Fill Block]: 0.000225 s
+[Time: Diag. Iter.]: 0.029400 s
+[Time: Save History]: 0.000056 s
+* Block Davidson converged at (iter=50/1000, b=691/1382) with residual norms: tensor([3.1707e-08, 3.2059e-08, 3.3093e-08, 3.4176e-08, 3.3274e-08, 3.4341e-08,
+        3.4248e-08, 3.1453e-08, 3.5274e-08, 3.5017e-08, 3.3692e-08, 4.0062e-08,
+        3.6203e-08, 3.1654e-08, 3.4634e-08, 3.5935e-08, 3.2392e-08, 3.5088e-08,
+        3.6593e-08, 3.7032e-08, 3.6566e-08, 3.6415e-08, 3.3849e-08, 3.5617e-08,
+        3.1646e-08, 3.5521e-08, 3.2761e-08, 3.5451e-08, 3.3690e-08, 3.5182e-08,
+        3.6688e-08, 3.4576e-08, 3.2904e-08, 4.0090e-08, 3.9407e-08, 3.2471e-08,
+        3.5267e-08, 3.7031e-08, 3.5328e-08, 3.4283e-08, 3.3468e-08, 3.4202e-08,
+        3.7310e-08, 3.6348e-08, 3.2241e-08, 3.7375e-08, 3.9818e-08, 3.5064e-08,
+        3.6495e-08, 3.5822e-08, 3.4269e-08, 3.8122e-08, 3.5576e-08, 3.4547e-08,
+        3.4495e-08, 3.8064e-08, 3.5293e-08, 3.5388e-08, 3.6053e-08, 3.6856e-08,
+        3.4548e-08, 3.4797e-08, 3.5863e-08, 3.4702e-08, 3.4207e-08, 3.5916e-08,
+        3.9526e-08, 3.4866e-08, 3.5370e-08, 3.6401e-08, 3.5381e-08, 3.7104e-08,
+        3.6806e-08, 3.3768e-08, 3.6167e-08, 3.7441e-08, 3.5021e-08, 3.4339e-08,
+        3.7914e-08, 3.6485e-08, 3.4751e-08, 3.5163e-08, 3.5914e-08, 3.7960e-08,
+        3.6311e-08, 3.5245e-08, 3.3229e-08, 3.4975e-08, 3.8327e-08, 3.1803e-08,
+        3.4646e-08, 3.5890e-08, 3.2506e-08, 3.3512e-08, 3.3578e-08, 3.4589e-08,
+        3.8190e-08, 3.4858e-08, 3.6016e-08, 3.6422e-08, 3.5080e-08, 3.4611e-08,
+        3.2999e-08, 3.3654e-08, 3.5279e-08, 3.4686e-08, 3.4654e-08, 3.6658e-08,
+        3.6246e-08, 3.2783e-08, 3.6723e-08, 3.2688e-08, 3.2713e-08, 3.1168e-08,
+        3.8112e-08, 3.2673e-08, 3.8062e-08, 3.5620e-08, 3.9542e-08, 3.3712e-08,
+        3.5490e-08, 3.5752e-08, 3.7215e-08, 3.5681e-08, 3.6966e-08, 3.5002e-08,
+        3.2495e-08, 3.3756e-08, 3.2643e-08, 3.3924e-08, 3.3996e-08, 3.6217e-08,
+        3.6732e-08, 3.9367e-08, 3.4857e-08, 3.7077e-08, 3.4768e-08, 3.3117e-08,
+        3.6129e-08, 3.2146e-08, 3.8757e-08, 3.4679e-08, 3.4075e-08, 3.3768e-08,
+        9.0690e-07, 1.0323e-06, 8.9306e-07, 8.8394e-07, 9.4412e-07, 9.3241e-07,
+        9.2287e-07, 9.5309e-07, 8.1662e-07, 7.5496e-07, 7.3847e-07, 6.9343e-07,
+        7.4277e-07, 7.6779e-07, 7.5160e-07, 7.4203e-07, 7.6679e-07, 8.0556e-07,
+        7.5939e-07, 1.0179e-06, 9.5669e-07, 9.0156e-07, 8.3845e-07, 9.1581e-07,
+        9.1022e-07, 9.0172e-07, 8.8525e-07, 9.1240e-07, 8.7712e-07, 9.2429e-07,
+        8.4333e-07, 9.3268e-07, 8.8710e-07, 8.5521e-07, 8.5347e-07, 8.8625e-07,
+        8.1574e-07, 9.1004e-07, 8.5251e-07, 7.8573e-07, 8.7317e-07, 8.1393e-07,
+        8.3871e-07, 8.4838e-07, 8.1100e-07, 8.2717e-07, 8.0177e-07, 6.3295e-07,
+        7.9071e-07, 9.3340e-07, 9.6209e-07, 9.7039e-07, 9.9439e-07, 1.0534e-06,
+        1.0228e-06, 9.8615e-07, 8.4349e-07, 7.5373e-07, 1.1199e-06, 8.3927e-07,
+        8.3961e-07, 8.3966e-07, 8.5624e-07, 9.9845e-07, 9.5665e-07, 7.6951e-07,
+        8.9535e-07, 7.8507e-07, 8.3479e-07, 8.3912e-07, 8.3988e-07, 9.2909e-07,
+        8.7271e-07, 9.8424e-07, 8.9852e-07, 8.5769e-07, 7.4978e-07, 8.9680e-07,
+        9.2126e-07, 9.0929e-07, 9.3405e-07, 1.0365e-06, 9.6254e-07, 9.7604e-07,
+        9.7630e-07, 9.9473e-07, 7.8033e-07, 8.1618e-07, 1.0619e-06, 8.1630e-07,
+        6.5658e-07, 7.6532e-07, 6.9541e-07, 6.9797e-07, 6.5423e-07, 6.8920e-07,
+        7.0008e-07, 6.4236e-07, 8.1708e-07, 6.7092e-07, 6.5586e-07, 9.3972e-07,
+        9.5686e-07, 8.7194e-07, 8.8753e-07, 8.1358e-07, 8.1337e-07, 8.4102e-07,
+        8.8811e-07, 6.5737e-07, 8.5206e-07, 8.7374e-07, 8.1856e-07, 8.3976e-07,
+        8.5037e-07, 9.8376e-07, 7.2583e-07, 7.9718e-07, 9.0489e-07, 8.6272e-07,
+        8.8722e-07, 8.0847e-07, 9.1389e-07, 1.0042e-06, 8.7756e-07, 9.2088e-07,
+        8.6474e-07, 8.7712e-07, 1.0397e-06, 9.2598e-07, 8.3206e-07, 9.7179e-07,
+        9.7814e-07, 9.3431e-07, 9.9048e-07, 9.9488e-07, 9.5759e-07, 9.2040e-07,
+        1.1708e-06, 1.1928e-06, 8.8396e-07, 1.1950e-06, 1.0728e-06, 1.0785e-06,
+        9.6749e-07, 9.9501e-07, 1.0528e-06, 1.0993e-06, 1.1436e-06, 1.1229e-06,
+        1.0706e-06, 1.4381e-06, 1.4089e-06, 1.1069e-06, 1.3602e-06, 1.2449e-06,
+        1.4347e-06, 1.3114e-06, 1.3010e-06, 1.2137e-06, 1.4074e-06, 1.2172e-06,
+        1.4376e-06, 1.3056e-06, 1.1142e-06, 1.1901e-06, 1.0173e-06, 1.5352e-06,
+        1.2395e-06, 1.3021e-06, 1.4027e-06, 1.3817e-06, 1.4664e-06, 1.4464e-06,
+        1.2135e-06, 1.5551e-06, 1.3928e-06, 1.4367e-06, 1.3961e-06, 1.7991e-06,
+        1.5638e-06, 1.4256e-06, 1.6471e-06, 1.7718e-06, 1.5746e-06, 1.6887e-06,
+        1.7553e-06, 1.5459e-06, 1.4747e-06, 1.5843e-06, 1.4974e-06, 1.4195e-06,
+        1.5678e-06, 1.5682e-06, 1.8769e-06, 1.7664e-06, 1.6802e-06, 1.5827e-06,
+        1.5244e-06, 1.5132e-06, 1.5048e-06, 1.7098e-06, 1.6003e-06, 1.9388e-06,
+        1.7953e-06, 1.9425e-06, 1.9115e-06, 1.9331e-06, 1.8932e-06, 1.9886e-06,
+        2.1655e-06, 2.1345e-06, 1.9697e-06, 2.0448e-06, 1.8737e-06, 1.8571e-06,
+        1.7852e-06, 1.9355e-06, 2.4591e-06, 1.9251e-06, 2.2278e-06, 2.1297e-06,
+        2.1013e-06, 2.3562e-06, 2.1987e-06, 1.5334e-06, 1.8384e-06, 1.5126e-06,
+        2.0681e-06, 1.8791e-06, 2.2284e-06, 2.4353e-06, 1.9896e-06, 1.6395e-06,
+        1.7806e-06, 1.8501e-06, 1.9888e-06, 1.9626e-06, 2.2605e-06, 1.8948e-06,
+        2.0188e-06, 1.8417e-06, 1.7010e-06, 1.7602e-06, 2.1112e-06, 2.6334e-06,
+        2.4681e-06, 1.9693e-06, 2.6976e-06, 2.0831e-06, 2.0563e-06, 2.1332e-06,
+        2.0859e-06, 2.4617e-06, 2.3564e-06, 2.1160e-06, 2.7171e-06, 2.4820e-06,
+        2.2420e-06, 2.4197e-06, 2.4665e-06, 2.0845e-06, 2.1744e-06, 2.5191e-06,
+        2.7195e-06, 2.2814e-06, 2.4895e-06, 2.4381e-06, 2.3590e-06, 2.2976e-06,
+        2.5369e-06, 2.6939e-06, 3.0001e-06, 2.7105e-06, 2.8682e-06, 2.7269e-06,
+        2.7324e-06, 2.8734e-06, 3.2871e-06, 3.1514e-06, 3.2259e-06, 2.3056e-06,
+        2.9416e-06, 2.5928e-06, 2.3630e-06, 2.6480e-06, 2.7931e-06, 2.6851e-06,
+        2.5323e-06, 3.1174e-06, 2.3154e-06, 2.8700e-06, 2.7918e-06, 2.6359e-06,
+        3.0776e-06, 2.9416e-06, 2.5567e-06, 2.7869e-06, 2.6761e-06, 2.2173e-06,
+        3.0019e-06, 2.5027e-06, 3.0412e-06, 2.8100e-06, 3.6500e-06, 2.2911e-06,
+        3.2339e-06, 2.5562e-06, 2.8856e-06, 2.7116e-06, 2.7851e-06, 3.1953e-06,
+        3.1939e-06, 3.3163e-06, 2.7153e-06, 3.1235e-06, 3.1359e-06, 3.2648e-06,
+        2.6589e-06, 2.9874e-06, 3.7474e-06, 3.3882e-06, 3.1361e-06, 3.5474e-06,
+        2.2363e-06, 2.7552e-06, 3.0251e-06, 2.8017e-06, 3.1858e-06, 2.8938e-06,
+        2.7280e-06, 2.9893e-06, 3.2390e-06, 3.5560e-06, 2.9938e-06, 3.4222e-06,
+        3.4528e-06, 3.3688e-06, 2.9238e-06, 4.1024e-06, 3.4257e-06, 4.2333e-06,
+        3.6325e-06, 4.0298e-06, 3.3354e-06, 3.0990e-06, 3.0226e-06, 3.9171e-06,
+        3.4473e-06, 2.9430e-06, 3.6963e-06, 4.0799e-06, 3.9891e-06, 4.6739e-06,
+        3.7690e-06, 3.9994e-06, 3.7678e-06, 3.2264e-06, 3.9278e-06, 3.8512e-06,
+        4.6106e-06, 2.8887e-06, 3.8144e-06, 3.6747e-06, 3.8591e-06, 3.8549e-06,
+        2.9874e-06, 3.2307e-06, 4.2441e-06, 3.8669e-06, 4.5921e-06, 3.0940e-06,
+        3.1266e-06, 3.9911e-06, 3.8478e-06, 4.8435e-06, 3.7867e-06, 3.5287e-06,
+        4.5355e-06, 4.5969e-06, 3.9134e-06, 4.4972e-06, 4.1944e-06, 4.7988e-06,
+        3.5779e-06, 3.9898e-06, 4.0399e-06, 3.5711e-06, 4.4696e-06, 5.4439e-06,
+        5.1192e-06, 4.0073e-06, 4.3043e-06, 4.4828e-06, 4.7145e-06, 4.1768e-06,
+        5.0148e-06, 4.7800e-06, 4.5829e-06, 5.5651e-06, 5.2821e-06, 6.4639e-06,
+        4.9803e-06, 6.2284e-06, 5.9558e-06, 6.0943e-06, 5.2408e-06, 5.0556e-06,
+        5.4606e-06, 5.3272e-06, 4.1814e-06, 5.2199e-06, 5.1723e-06, 5.1794e-06,
+        6.1579e-06, 5.9368e-06, 7.6605e-06, 6.4456e-06, 5.7917e-06, 5.9555e-06,
+        5.0220e-06, 5.2670e-06, 4.9476e-06, 5.5882e-06, 5.9226e-06, 5.1783e-06,
+        4.9473e-06, 7.3884e-06, 5.2354e-06, 8.7925e-06, 8.3296e-06, 7.5333e-06,
+        1.4567e-04, 7.8206e-04, 1.0806e-03, 1.8821e-03, 1.9834e-03, 1.6038e-03,
+        2.2156e-03, 2.5172e-03, 3.1256e-03, 3.6864e-03, 5.4113e-03, 3.2879e-03,
+        3.6343e-03, 4.5198e-03, 5.3308e-03, 3.7570e-03, 5.3167e-03, 3.3192e-03,
+        4.0564e-03, 5.1095e-03, 5.3349e-03, 3.7712e-03, 4.2037e-03, 6.0954e-03,
+        5.1491e-03, 7.5394e-03, 7.8912e-03, 9.0883e-03, 1.2170e-02, 5.8748e-03,
+        6.8760e-03, 4.8981e-03, 5.6299e-03, 6.6609e-03, 7.9799e-03, 5.3632e-03,
+        7.1704e-03, 8.8260e-03, 9.5257e-03, 9.4633e-03, 9.9871e-03, 1.1300e-02,
+        9.5831e-03, 1.0561e-02, 1.2441e-02, 1.3669e-02, 1.3941e-02, 1.7144e-02,
+        1.6343e-02, 1.9084e-02, 2.2611e-02, 2.4060e-02, 2.4340e-02, 8.9747e-03,
+        9.4047e-03, 1.0074e-02, 1.0828e-02, 1.0804e-02, 1.0135e-02, 1.1577e-02,
+        1.3166e-02, 1.2713e-02, 1.3400e-02, 1.4667e-02, 1.6637e-02, 1.6299e-02,
+        1.8422e-02, 1.7509e-02, 1.7950e-02, 2.0765e-02, 2.1569e-02, 2.3868e-02,
+        2.2363e-02, 2.7222e-02, 2.6887e-02, 2.9498e-02, 1.4760e-02, 1.5002e-02,
+        1.9127e-02, 2.2804e-02, 2.4127e-02, 2.5121e-02, 2.6729e-02, 2.2263e-02,
+        2.1495e-02, 2.1204e-02, 2.0916e-02, 1.7970e-02, 1.7423e-02, 1.7763e-02,
+        2.3482e-02, 2.3539e-02, 2.7134e-02, 2.7182e-02, 2.6319e-02, 2.6114e-02,
+        2.5936e-02, 2.4122e-02, 2.2768e-02, 2.2041e-02, 2.3387e-02, 2.4146e-02,
+        2.4338e-02, 2.2507e-02, 2.5874e-02, 2.5967e-02, 2.7102e-02, 2.2513e-02,
+        2.2210e-02, 2.7228e-02, 2.5366e-02, 2.7272e-02, 2.7308e-02, 2.8889e-02,
+        2.6846e-02], device='cuda:0', dtype=torch.float64)
+[Time: davidson]: 13.226301 s
+Saving convergence history...
+result.test.scf1e-4/history/MgO/phase=fixed/pp=TM/cuda=1/thr=1/prec=neumann/outerorder=0/ec=-0.4/scell=4x3x3/pbc=1x1x1/nbands=auto/spacing=0.2/vf=1.2/diag_iter=1000/diag_tol=1e-05/nblock=2/lock=0/fill=0/run-1/history.pt is saved.
+
+======================== Timer Summary ========================
+Sorted by 'total', descending=True:
+Label                                    |     Total(s) | Count
+----------------------------------------------------------------
+davidson                                 |      13.2263 |     1
+Diag. Iter.                              |      13.2142 |    50
+A @ R, B @ R & Redistribution            |       5.2570 |    48
+V_NL                                     |       4.8913 |    49
+Orthonormalize R                         |       1.9266 |    48
+Rotation                                 |       1.5133 |    49
+Preconditioning                          |       0.9908 |    48
+Neumann. gapp (order 0)                  |       0.9540 |    48
+ISF_solver.batch_compute_potential2      |       0.8491 |    48
+Subspace Diagonalization                 |       0.7809 |    49
+Projection (R.H @ AU)                    |       0.7073 |    48
+AX - \lambda BX                          |       0.4954 |    49
+Stack U                                  |       0.4559 |    48
+Rotation (Ortho.)                        |       0.4306 |    48
+Projection (X.H @ AX)                    |       0.3771 |    50
+Projection (Ortho.)                      |       0.3169 |    48
+Kinetic                                  |       0.2914 |    49
+inv & Cholesky (Ortho.)                  |       0.1569 |    48
+V_loc                                    |       0.1332 |    49
+A @ X, B @ X & Redistribution            |       0.1210 |     1
+Neumann. residue norm                    |       0.0287 |    48
+Locking & Fill Block                     |       0.0112 |    49
+Fill Subspace Matrix                     |       0.0052 |    48
+Save History                             |       0.0033 |    50
+Hamiltonian.get_linear_operator          |       0.0001 |     1
+----------------------------------------------------------------
+

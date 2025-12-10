@@ -30,15 +30,52 @@ from matplotlib.ticker import FixedLocator, NullFormatter
 import torch
 
 # =====================[ 사용자 지정: 물질별 num_eig ]=====================
-MAPbI3_num_eig = 640          # 예: 16
-C60_4_num_eig = 480       # 예: 24
-water_cluster_128_num_eig = 512   # 예: 12
-water_cluster_108_num_eig = 432
-beta_carotene_num_eig = 108   # 예: 20
-CsPbI3_num_eig = 468   # 예: 20
-B12_num_eig = 250   # 예: 20
-Si_diamond_num_eig = 576 
-MgO_num_eig = 1024
+# 아래 값들은 필요 시 수동 설정용입니다. nelec 기반 자동 계산이 우선 사용되며,
+# 자동 계산 실패 시에만 이 값이 fallback 으로 적용됩니다.
+# MAPbI3_num_eig = 640          # 예: 16
+# C60_4_num_eig = 480       # 예: 24
+# water_cluster_128_num_eig = 512   # 예: 12
+# water_cluster_108_num_eig = 432
+# beta_carotene_num_eig = 108   # 예: 20
+# CsPbI3_num_eig = 468   # 예: 20
+# B12_num_eig = 250   # 예: 20
+# Si_diamond_num_eig = 576 
+# MgO_num_eig = 1024
+DERIVED_NUM_EIG: Dict[str, Optional[int]] = {}
+
+NELEC_RE = re.compile(r"^\*?\s*nelec\s*:\s*([0-9.+-eE]+)")
+
+def _ceil_half(nelec: float) -> int:
+    from math import ceil
+    return int(ceil(nelec / 2.0))
+
+def derive_num_eig_from_logs(root_logs: Optional[Path]) -> Dict[str, Optional[int]]:
+    if not root_logs:
+        return {}
+    derived: Dict[str, Optional[int]] = {}
+    try:
+        for mat_dir in root_logs.iterdir():
+            if not mat_dir.is_dir():
+                continue
+            first_log = next(mat_dir.rglob("scf.log"), None)
+            if not first_log:
+                continue
+            try:
+                with first_log.open("r", encoding="utf-8", errors="ignore") as f:
+                    for line in f:
+                        m = NELEC_RE.search(line)
+                        if m:
+                            try:
+                                val = float(m.group(1))
+                                derived[mat_dir.name] = _ceil_half(val)
+                            except Exception:
+                                pass
+                            break
+            except Exception:
+                continue
+    except Exception:
+        return derived
+    return derived
 
 
 def _collect_num_eig_from_globals() -> Dict[str, Optional[int]]:
@@ -52,7 +89,9 @@ def _collect_num_eig_from_globals() -> Dict[str, Optional[int]]:
 MATERIAL_NUM_EIG: Dict[str, Optional[int]] = _collect_num_eig_from_globals()
 
 def get_num_eig_for_material(material: str, args: argparse.Namespace) -> Optional[int]:
-    v = MATERIAL_NUM_EIG.get(material)
+    v = DERIVED_NUM_EIG.get(material)
+    if v is None:
+        v = MATERIAL_NUM_EIG.get(material)
     return v if v is not None else args.num_eig
 # =======================================================================
 
@@ -282,6 +321,7 @@ def _format_panel_note(lbl: str) -> str:
 def _plot_panel(ax: plt.Axes, items: Sequence[HistoryItem], *, mode: str,
                 num_eig: Optional[int], xmin: Optional[float], xmax: Optional[float],
                 ymin: Optional[float], ymax: Optional[float]) -> None:
+    from matplotlib.ticker import LogLocator
     for it in items:
         eig, res = _safe_load_history(it.filepath)
         if num_eig: eig = eig[:, :num_eig]; res = res[:, :num_eig]
@@ -293,6 +333,8 @@ def _plot_panel(ax: plt.Axes, items: Sequence[HistoryItem], *, mode: str,
         for series in arr:
             ax.plot(x, series, color="k", lw=1.2, alpha=0.75)
     ax.set_yscale("log"); ax.grid(True, which="both", ls="-", alpha=0.2)
+    # 10^3 간격으로 주요 눈금을 두어 시인성을 높인다.
+    ax.yaxis.set_major_locator(LogLocator(base=1000.0))
     if ymin is not None: ax.set_ylim(bottom=ymin)
     if ymax is not None: ax.set_ylim(top=ymax)
     if xmin is not None or xmax is not None: ax.set_xlim(left=xmin, right=xmax)
@@ -426,6 +468,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--out_dir", type=Path, required=True)
     p.add_argument("--phase", type=str, default="fixed", choices=["fixed", "scf"])
     p.add_argument("--label_dir", type=str, default="median")
+    p.add_argument("--root_logs", type=Path, default=None, help="SCF 로그 루트 (nelec 기반 num_eig 자동 계산)")
     p.add_argument("--mode", choices=["residual", "eig"], default="residual")
     p.add_argument("--num_eig", type=int, default=None)
 
@@ -560,6 +603,8 @@ def _resolve_labels_for_grid(all_items: Sequence[HistoryItem], patterns: Sequenc
 def main():
     args = parse_args()
     if getattr(args, "ylim", None) is not None: args.ymin = args.ylim
+    global DERIVED_NUM_EIG
+    DERIVED_NUM_EIG = derive_num_eig_from_logs(args.root_logs)
 
     font_title = args.font_title if args.font_title is not None else args.font * 1.10
     font_axis  = args.font_axis  if args.font_axis  is not None else args.font * 1.00
@@ -735,4 +780,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

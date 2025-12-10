@@ -1,0 +1,53 @@
+torch.backends.cuda.matmul.allow_tf32 : False
+datetime: 2025-11-24 18:54:30.322820
+GOSPEL git commit: gospel: 77621e1fdeff01df1d6adeadd557c056aad278b1
+neumann_precond git commit: neumann_precond: package not found
+args= Namespace(filepath='data/systems/Maltododecaose.sdf', precond='shift-and-invert', inner='neumann', innerorder='0', outerorder='0', pcg_iter='5', error_cutoff='-0.4', spacing=0.2, nbands=None, supercell=[1, 1, 1], pbc=[0, 0, 0], phase='scf', density_filename='result.test.scf1e-4/density/Maltododecaose/phase=scf/pp=TM/scell=1x1x1/nbands=auto/vf=1.2/spacing=0.2/density.pt', temperature=0.0, scf_print_energies=False, scf_energy_tol=inf, scf_density_tol=0.0001, scf_mixing='potential', virtual_factor=1.2, upf_files=None, pp_type='TM', threads=1, use_cuda=True, warmup=1, diag_iter=11, diag_tol=1e-06, nblock=2, locking=False, fill_block=False, verbosity=1, seed=0, retHistory=None, merge_iter=5)
+
+======================= [ ParallelHelper ] =========================
+* rank/local_rank : 0/0
+* global_size     : 1
+* backend         : nccl
+* device          : cuda:0
+====================================================================
+
+Number of GPUs detected: 1
+GPU 0: NVIDIA GH200 480GB
+/home/jeheon/programs/gospel/gospel/util.py:557: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:53.)
+  A_torch = torch.sparse_csr_tensor(
+Traceback (most recent call last):
+  File "/home/jeheon/Projects/neumann_precond/test.py", line 553, in <module>
+    main(args)
+  File "/home/jeheon/Projects/neumann_precond/test.py", line 353, in main
+    run_once(args)
+  File "/home/jeheon/Projects/neumann_precond/test.py", line 280, in run_once
+    _ = atoms.get_potential_energy()
+  File "/home/jeheon/miniforge3/envs/gospel/lib/python3.10/site-packages/ase/atoms.py", line 835, in get_potential_energy
+    energy = self._calc.get_potential_energy(self)
+  File "/home/jeheon/miniforge3/envs/gospel/lib/python3.10/site-packages/ase/calculators/abc.py", line 26, in get_potential_energy
+    return self.get_property(name, atoms)
+  File "/home/jeheon/miniforge3/envs/gospel/lib/python3.10/site-packages/ase/calculators/calculator.py", line 519, in get_property
+    self.calculate(atoms, [name], system_changes)
+  File "/home/jeheon/programs/gospel/gospel/util.py", line 244, in wrapper
+    result = func(*args, **kwargs)
+  File "/home/jeheon/programs/gospel/gospel/calculator.py", line 370, in calculate
+    self.scf.iterate(self.hamiltonian, self.parameters.get("print_energies"))
+  File "/home/jeheon/programs/gospel/gospel/scf.py", line 105, in iterate
+    eigval, eigvec = hamiltonian.diagonalize(
+  File "/home/jeheon/programs/gospel/gospel/Hamiltonian.py", line 250, in diagonalize
+    return self.eigensolver.diagonalize(self, convg_tol, i_scf, bands)
+  File "/home/jeheon/programs/gospel/gospel/util.py", line 244, in wrapper
+    result = func(*args, **kwargs)
+  File "/home/jeheon/programs/gospel/gospel/Eigensolver/ParallelDavidson.py", line 152, in diagonalize
+    val, vec = davidson(**solve_options)
+  File "/home/jeheon/programs/gospel/gospel/util.py", line 244, in wrapper
+    result = func(*args, **kwargs)
+  File "/home/jeheon/programs/gospel/gospel/Eigensolver/ParallelDavidson.py", line 489, in davidson
+    R = preconditioner(R, A, my_unlock_eigval, i_scf)
+  File "/home/jeheon/Projects/neumann_precond/precondition_new2.py", line 129, in __call__
+    residue = self.call(residue, H, eigval)
+  File "/home/jeheon/Projects/neumann_precond/precondition_new2.py", line 450, in call
+    residue = pcg_solve(
+  File "/home/jeheon/Projects/neumann_precond/precondition_new2.py", line 586, in pcg_solve
+    Ap = H @ p[:, active] - eigval[:, active] * p[:, active]
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 7.51 GiB. GPU 0 has a total capacity of 95.00 GiB of which 2.52 GiB is free. Including non-PyTorch memory, this process has 92.46 GiB memory in use. Of the allocated memory 91.42 GiB is allocated by PyTorch, and 60.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

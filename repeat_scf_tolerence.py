@@ -351,7 +351,7 @@ def plot_scf_tol_grid(
                              gridspec_kw={"wspace": 0, "hspace": 0},
                              constrained_layout=False)
 
-    L, Rm, T, B = (left_margin, 0.995, 0.92, 0.12)
+    L, Rm, T, B = (left_margin, 0.995, 0.94, 0.12)
     fig.subplots_adjust(left=L, right=Rm, top=T, bottom=B, wspace=0, hspace=0)
 
     if R == 1 and C == 1: axes = [[axes]]
@@ -413,7 +413,7 @@ def plot_scf_tol_grid(
             ax.tick_params(labelleft=(ci==0), labelbottom=(ri==R-1))
             if ri == 0:
                 ax.set_title(display_material(mat, cluster=cluster),
-                             fontsize=title_font, pad=2)
+                             fontsize=title_font, pad=4)
 
             if ri == R-1: ax.set_xlabel(xlabel, fontsize=label_font, labelpad=xlabelpad)
 
@@ -579,4 +579,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

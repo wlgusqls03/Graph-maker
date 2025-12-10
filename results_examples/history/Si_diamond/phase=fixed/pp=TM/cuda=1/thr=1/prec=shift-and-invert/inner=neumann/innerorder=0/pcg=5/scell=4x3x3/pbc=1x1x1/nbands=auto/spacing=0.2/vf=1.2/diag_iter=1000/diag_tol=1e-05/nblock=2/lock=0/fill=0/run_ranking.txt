@@ -1,0 +1,3 @@
+1) run-3: davidson=16.2594  label=fast
+2) run-2: davidson=16.3627  label=median
+3) run-1: davidson=16.401  label=slow

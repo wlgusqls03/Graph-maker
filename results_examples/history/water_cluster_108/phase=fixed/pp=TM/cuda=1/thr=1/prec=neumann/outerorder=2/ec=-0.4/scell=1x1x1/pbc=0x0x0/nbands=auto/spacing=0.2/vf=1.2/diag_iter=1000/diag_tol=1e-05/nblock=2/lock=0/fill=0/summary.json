@@ -1,0 +1,26 @@
+{
+  "path": "result.test.scf1e-4/history/water_cluster_108/phase=fixed/pp=TM/cuda=1/thr=1/prec=neumann/outerorder=2/ec=-0.4/scell=1x1x1/pbc=0x0x0/nbands=auto/spacing=0.2/vf=1.2/diag_iter=1000/diag_tol=1e-05/nblock=2/lock=0/fill=0",
+  "vary_tokens": [
+    "outerorder",
+    "prec"
+  ],
+  "runs": [
+    {
+      "run": 1,
+      "davidson_seconds": 34.7775
+    },
+    {
+      "run": 2,
+      "davidson_seconds": 34.7813
+    },
+    {
+      "run": 3,
+      "davidson_seconds": 34.5341
+    }
+  ],
+  "labels": {
+    "fast": 3,
+    "median": 1,
+    "slow": 2
+  }
+}

@@ -946,7 +946,7 @@ def build_relative_figures(root_dir: str | Path, *,
                 ylabel_text=ylabel_text or ylabel,
                 plot_kind=plot_kind, legend_size=legend_size,
                 xtick_rot=xtick_rot, tick_size=tick_size,
-                line_show_precond=line_show_precond,
+                line_show_precond=(line_show_precond and plot_kind == "time"),
                 x_label_size=x_label_size,
                 y_label_size=y_label_size,
                 use_cluster=use_cluster,
@@ -979,7 +979,7 @@ def build_relative_figures(root_dir: str | Path, *,
             ylabel_text=ylabel_text or ylabel,
             plot_kind=plot_kind, legend_size=legend_size,
             xtick_rot=xtick_rot, tick_size=tick_size,
-            line_show_precond=line_show_precond,
+            line_show_precond=(line_show_precond and plot_kind == "time"),
             panel_title_size=panel_title_size,
             use_cluster=use_cluster,
             cluster_map=cluster_map,
@@ -1158,4 +1158,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

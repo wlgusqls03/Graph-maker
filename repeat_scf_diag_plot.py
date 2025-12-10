@@ -7,7 +7,7 @@ import argparse, csv, json, math, re
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import List, Optional, Tuple, Dict, Any
-from collections import defaultdict
+from collections import defaultdict, Counter
 from matplotlib.ticker import NullFormatter
 """
 사용 예시
@@ -72,6 +72,10 @@ RE_BLOCK_DIDNT = re.compile(
     r"Block Davidson .*did not converge",
     re.IGNORECASE,
 )
+# SCF cycle boundary & order 추출
+RE_SCF_START = re.compile(r"\[ SCF CYCLE\s+(\d+) \]", re.IGNORECASE)
+RE_SCF_END   = re.compile(r"\[ END CYCLE\s+(\d+) \]", re.IGNORECASE)
+RE_USING_ORDER = re.compile(r"using order\s*=\s*(\d+)", re.IGNORECASE)
 # ==== subscript helpers (C_{60}_dimer / C_60_dimer / C60, MAPbI3 등 지원) ====
 _MATH_SUB_ANY_RE        = re.compile(r"_\{([^}]+)\}")   # 입력: C_{60}_dimer → lookup용 C60_dimer
 _MATH_SUB_PLAIN_ANY_RE  = re.compile(r"_(\d+)")         # 입력: C_60_dimer  → lookup용 C60_dimer
@@ -103,6 +107,8 @@ class LogSummary:
     supercell: Optional[str]
     log_path: str
     scf_step_iters: List[int]
+    res_order_counts: Optional[List[Dict[int, int]]] = None
+    scf_converged: Optional[List[bool]] = None
 
 def _parse_supercell_vec(s: Optional[str]) -> Optional[Tuple[int, int, int]]:
     """'[4,3,3]' → (4,3,3); 잘못된 형식이면 None."""
@@ -275,26 +281,97 @@ def build_prec_label(meta: Dict[str, Any]) -> str:
     if pre == "shift-and-invert": return f"ISI_{{{i if i is not None else '?'},{p if p is not None else '?' }}}"
     return f"neu_{{{o if o is not None else '?' }}}"
 
-def parse_block_iters(log_path: Path) -> List[int]:
+def parse_block_iters(log_path: Path) -> Tuple[List[int], List[Dict[int, int]], List[bool]]:
+    """
+    반환:
+      - iters: SCF cycle별 diag iter(초기 1 빼고)
+      - order_counts: outerorder=res 일 때 각 cycle별 order별 등장 횟수
+      - converged: Block Davidson 수렴 여부(미수렴 표시용)
+    """
     iters: List[int] = []
+    order_counts: List[Dict[int, int]] = []
+    converged: List[bool] = []
+
+    in_cycle = False
+    cur_iter: Optional[int] = None
+    cur_order_counter: Counter[int] = Counter()
+    cur_converged = False
+    cur_didnt = False
+
+    def flush_cycle():
+        nonlocal cur_iter, cur_order_counter, cur_converged, cur_didnt, in_cycle
+        if not in_cycle:
+            return
+        # 정보가 전혀 없는 cycle 은 무시 (0 찍히는 가시밭 방지)
+        if cur_iter is None and not cur_didnt and not cur_order_counter:
+            in_cycle = False
+            cur_iter = None
+            cur_order_counter = Counter()
+            cur_converged = False
+            cur_didnt = False
+            return
+
+        if cur_iter is None:
+            if cur_didnt:
+                cur_iter = 10
+            elif cur_order_counter:
+                cur_iter = sum(cur_order_counter.values())
+            else:
+                cur_iter = 0
+        iters.append(cur_iter)
+        order_counts.append(dict(cur_order_counter))
+        converged.append(bool(cur_converged and not cur_didnt))
+        in_cycle = False
+        cur_iter = None
+        cur_order_counter = Counter()
+        cur_converged = False
+        cur_didnt = False
+
     with log_path.open("r", encoding="utf-8", errors="ignore") as f:
         for line in f:
+            if RE_SCF_START.search(line):
+                flush_cycle()
+                in_cycle = True
+                cur_iter = None
+                cur_order_counter = Counter()
+                cur_converged = False
+                cur_didnt = False
+                continue
+
+            if in_cycle and RE_SCF_END.search(line):
+                flush_cycle()
+                continue
+
+            if not in_cycle:
+                in_cycle = True
+
             m = RE_BLOCK_CONVERGED.search(line)
             if m:
-                # 예: iter=6/11 → 6-1=5
                 raw = int(m.group(1))
-                used = max(0, raw - 1)  # 1번은 initialization
-                iters.append(used)
+                used = max(0, raw - 1)
+                cur_iter = used
+                cur_converged = True
                 continue
 
             if RE_BLOCK_DIDNT.search(line):
-                # iter 정보가 없으니까 "최대 반복"으로 고정 (예전처럼 10)
-                iters.append(10)
-    return iters
+                cur_didnt = True
+                continue
+
+            m = RE_USING_ORDER.search(line)
+            if m and "max residual norm" in line:
+                try:
+                    o = int(m.group(1))
+                    cur_order_counter[o] += 1
+                except Exception:
+                    pass
+
+        flush_cycle()
+
+    return iters, order_counts, converged
 
 def parse_single_log(log_path: Path, debug: bool=False) -> Optional[LogSummary]:
     meta = parse_args_header(log_path, debug=debug)
-    its = parse_block_iters(log_path)
+    its, order_counts, converged_flags = parse_block_iters(log_path)
     if not meta: return None
     material = meta.get("material") or Path(log_path).parent.name
     prec = build_prec_label(meta)
@@ -302,7 +379,8 @@ def parse_single_log(log_path: Path, debug: bool=False) -> Optional[LogSummary]:
     return LogSummary(material=material, prec=prec, scf_iter=len(its), total_diag_iter=sum(its),
                       innerorder=meta.get("innerorder"), outerorder=meta.get("outerorder"),
                       pcg_iter=meta.get("pcg_iter"), merge_iter=meta.get("merge_iter"),
-                      supercell=meta.get("supercell"), log_path=str(log_path), scf_step_iters=its)
+                      supercell=meta.get("supercell"), log_path=str(log_path), scf_step_iters=its,
+                      res_order_counts=order_counts, scf_converged=converged_flags)
 
 def write_csv(rows: List[LogSummary], out_csv: Path, include_steps: bool) -> None:
     fields = ["material","prec","scf_iter","total_diag_iter","innerorder","outerorder","pcg_iter","merge_iter","supercell","log_path"]
@@ -468,9 +546,9 @@ def plot_panels_horizontal(
         gridspec_kw={"wspace": 0.0, "hspace": 0.0}
     )
     # 제목/라벨 여백만 최소 확보
-    fig.subplots_adjust(left=0.06, right=0.995, top=0.8, bottom=0.28, wspace=0.0, hspace=0.0)
-    # 위 suptitle 대신:
-    fig.text(0.5, 0.99, suptitle, ha="center", va="top", fontsize=suptitle_font)  # why: subplot 영역 밖 고정
+    fig.subplots_adjust(left=0.08, right=0.995, top=0.83, bottom=0.24, wspace=0.0, hspace=0.0)
+    # 위 suptitle 대신(조금 더 위에 배치):
+    fig.text(0.5, 1.0, suptitle, ha="center", va="top", fontsize=suptitle_font)  # why: subplot 영역 밖 고정
 
     # 표시용 x라벨 변환: neu_{N} -> N
     def _disp(lbl: str) -> str:
@@ -584,6 +662,8 @@ def plot_scf_detail_grid(
     row_header_font: Optional[float] = None,  # NEW: 행 라벨 전용 폰트\
     show_global_xlabel: bool = False,
     use_cluster: bool = False,
+    yticks: Optional[List[float]] = None,
+    legend_detail: bool = False,
 ) -> Path:
     import matplotlib.pyplot as plt
     import matplotlib as mpl
@@ -595,9 +675,9 @@ def plot_scf_detail_grid(
     if show_global_xlabel:
         fig.text(AX_CENTER_X, B - 0.05, xlabel, ha="center", va="top", fontsize=label_font)
 
-    grouped: Dict[Tuple[str,str], List[List[int]]] = defaultdict(list)
+    grouped: Dict[Tuple[str,str], List[LogSummary]] = defaultdict(list)
     for r in rows_all:
-        grouped[(r.material, r.prec)].append(r.scf_step_iters)
+        grouped[(r.material, r.prec)].append(r)
 
     row_labels: List[str] = []
     row_merge: List[Optional[int]] = []
@@ -626,8 +706,34 @@ def plot_scf_detail_grid(
     max_len = 0
     if sharex_grid:
         for seqs in grouped.values():
-            for it in seqs:
-                max_len = max(max_len, len(it))
+            for r in seqs:
+                max_len = max(max_len, len(r.scf_step_iters))
+
+    def _prec_is_res(p: str) -> bool:
+        return bool(re.match(r"neu_\{\s*res\s*\}$", p))
+
+    def _collect_order_keys_all(grouped_runs: Dict[Tuple[str, str], List[LogSummary]]) -> List[int]:
+        keys = set()
+        for rs in grouped_runs.values():
+            for rr in rs:
+                if rr.res_order_counts:
+                    for c in rr.res_order_counts:
+                        keys.update(c.keys())
+        return sorted(keys)
+
+    def _transform_safe(vals: List[Optional[float]]) -> List[float]:
+        out=[]
+        for v in vals:
+            if v is None:
+                out.append(float("nan")); continue
+            try:
+                out.append(_transform([float(v)], yscale, None)[0])
+            except Exception:
+                out.append(float("nan"))
+        return out
+
+    global_order_keys = _collect_order_keys_all(grouped)
+    legend_handles_global: Dict[str, Any] = {}
 
     for ri, prec in enumerate(prec_rows):
         for ci, mat in enumerate(materials):
@@ -636,16 +742,67 @@ def plot_scf_detail_grid(
             if not runs:
                 ax.set_axis_off(); continue
 
-            for iters in runs:
+            is_res = _prec_is_res(prec)
+            order_keys = global_order_keys if is_res else []
+            color_cycle = plt.rcParams["axes.prop_cycle"].by_key().get("color", [])
+            total_color = color_cycle[0] if color_cycle else "C0"
+
+            for rr in runs:
+                iters = rr.scf_step_iters
+                conv_flags = rr.scf_converged or [True] * len(iters)
                 xs = list(range(len(iters)))
-                ax.plot(xs, _transform([float(v) for v in iters], yscale, None),
-                        linewidth=0.9, marker="o", markersize=3.5, markeredgewidth=0.8)
+                ys_total = _transform([float(v) for v in iters], yscale, None)
+                ax.plot(xs, ys_total, linewidth=0.9, color=total_color, marker=None)
+                xs_conv = [x for x, ok in zip(xs, conv_flags) if ok]
+                ys_conv = [y for y, ok in zip(ys_total, conv_flags) if ok]
+                xs_fail = [x for x, ok in zip(xs, conv_flags) if not ok]
+                ys_fail = [y for y, ok in zip(ys_total, conv_flags) if not ok]
+                if xs_conv:
+                    ax.scatter(xs_conv, ys_conv, color=total_color, s=14, zorder=3)
+                if xs_fail:
+                    ax.scatter(xs_fail, ys_fail, color="red", s=18, zorder=3)
+
+                if is_res and rr.res_order_counts:
+                    for idx, ok in enumerate(order_keys):
+                        vals = []
+                        for oc in rr.res_order_counts:
+                            vals.append(oc.get(ok, 0))
+                        ys = _transform_safe([float(v) for v in vals])
+                        cidx = (idx + 1) % len(color_cycle) if color_cycle else idx + 1
+                        clr = "purple" if ok == 10 else (color_cycle[cidx] if color_cycle else f"C{cidx}")
+                        ax.plot(xs, ys, linewidth=0.8, marker="o", markersize=3.2,
+                                markeredgewidth=0.8, color=clr)
+                        if legend_detail:
+                            key = f"order = {ok}"
+                            if key not in legend_handles_global:
+                                legend_handles_global[key] = plt.Line2D([0], [0], color=clr, marker="o", linewidth=0.8)
+            if legend_detail:
+                handles = []
+                labels = []
+                # total
+                handles.append(plt.Line2D([0], [0], color=total_color, marker="o", linewidth=0.9))
+                labels.append("total")
+                for idx, ok in enumerate(order_keys):
+                    cidx = (idx + 1) % len(color_cycle) if color_cycle else idx + 1
+                    clr = "purple" if ok == 10 else (color_cycle[cidx] if color_cycle else f"C{cidx}")
+                    handles.append(plt.Line2D([0], [0], color=clr, marker="o", linewidth=0.8))
+                    labels.append(str(ok))
+                leg_font = max(8, tick_font * 0.75)
+                ax.legend(
+                    handles, labels,
+                    fontsize=leg_font, loc="upper right",
+                    frameon=False, handlelength=1.8, handletextpad=0.4, labelspacing=0.2,
+                    borderaxespad=0.3,
+                )
+
             _apply_left(ax, yscale, ygrid, ymin, ymax, tick_font)
             ax.yaxis.grid(True, which="major", alpha=0.25)
 
             if (ymin is not None) and (ymax is not None):
                 ax.set_ylim(ymin - ypad, ymax + ypad)
-            if ystep is not None:
+            if yticks is not None:
+                ax.set_yticks(yticks)
+            elif ystep is not None:
                 y0, y1 = (ymin if ymin is not None else ax.get_ybound()[0],
                           ymax if ymax is not None else ax.get_ybound()[1])
                 yticks = np.arange(y0, y1 + 0.5 * ystep, ystep)
@@ -673,7 +830,7 @@ def plot_scf_detail_grid(
             ax.tick_params(labelleft=(ci == 0), labelbottom=(ri == R - 1))
             if ri == 0:
                 title_str = cluster_display_material(mat) if use_cluster else display_material(mat)
-                ax.set_title(title_str, fontsize=title_font, pad=2)
+                ax.set_title(title_str, fontsize=title_font, pad=5)
 
             if ri == R - 1:
                 ax.set_xlabel(xlabel, fontsize=label_font, labelpad=xlabelpad)
@@ -747,6 +904,7 @@ def main():
     ap.add_argument("--xmax", type=float, default=None)
     ap.add_argument("--xstep", type=float, default=None)
     ap.add_argument("--ystep", type=float, default=None)
+    ap.add_argument("--yticks", nargs="+", type=float, default=None)
 
     ap.add_argument("--xlabel", default="Preconditioner")
     ap.add_argument("--ylabel", default="Total diagonalization iter")
@@ -770,6 +928,7 @@ def main():
     ap.add_argument("--xlabelpad", type=float, default=4.0)
 
     ap.add_argument("--legend", action="store_true")
+    ap.add_argument("--legend-detail", action="store_true")
     ap.add_argument("--ref-alpha", type=float, default=0.7)
     ap.add_argument("--ref-lw", type=float, default=1.2)
     ap.add_argument("--debug", action="store_true")
@@ -777,7 +936,7 @@ def main():
     ap.add_argument("--color-left", default="C0")
     ap.add_argument("--color-right", default="C1")
     ap.add_argument("--right-axis", choices=["last","each","none"], default="none")
-    ap.add_argument("--title-pad", type=float, default=99.0)
+    ap.add_argument("--title-pad", type=float, default=3.0)
 
     # 행 라벨/여백 제어
     ap.add_argument("--left-margin", type=float, default=0.34)
@@ -848,9 +1007,8 @@ def main():
             left_margin=args.left_margin, row_header_pad=args.row_header_pad,
             row_header_rot=args.row_header_rot, ytitle_x=args.ytitle_x,
             row_header_font=args.row_header_font, show_global_xlabel=args.show_global_xlabel,
-            use_cluster=args.cluster,
+            use_cluster=args.cluster, yticks=args.yticks, legend_detail=args.legend_detail,
         )
 
 if __name__ == "__main__":
     main()
-
